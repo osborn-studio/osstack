@@ -143,7 +143,7 @@ function startReplay(file: MergerFixtureFile): Replay {
   let spec = '';
   const missionId = rig.seedMission({ pr_number: e.pr_number, head: e.head, base_head: e.base_head, branch: e.branch, evidence: (m) => { spec = m.spec_digest; return evidencePayload(m, { head: e.head, base_head: e.base_head, start_commit: e.start_commit }, e.pr_number, e.branch); } });
   const r = file.registry;
-  const config: MergerConfig = { ...r, inspection_evidence: false, owner_reviewer_id: r.counted_approvers[0]!.actor_id, producers: [...new Set(r.required_checks.map((c) => c.app_id))].sort((a, b) => a - b) };
+  const config: MergerConfig = { ...r, inspection_evidence: false, primary_reviewer_id: r.counted_approvers[0]!.actor_id, producers: [...new Set(r.required_checks.map((c) => c.app_id))].sort((a, b) => a - b) };
   const clock = { now: 1_800_000_000_000 };
   const logs: string[] = [];
   const mutating: string[] = [];

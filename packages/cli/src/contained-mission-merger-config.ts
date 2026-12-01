@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { isAbsolute, join } from 'node:path';
 import type { MergerRegistry } from '@osstack/core';
 import { z } from 'zod';
+import { CONTAINED_MISSION_ORG } from './contained-mission-org.js';
 
 const positive = z.number().int().positive();
 const identity = z.object({ actor_id: positive, app_id: positive }).strict();
@@ -20,7 +21,7 @@ const configSchema = z
     /** App B, the `osstack/verify` producer. */
     evidence_app_id: positive,
     verify_actions: z.object({
-      app_id: z.literal(15368),
+      app_id: z.literal(CONTAINED_MISSION_ORG.actionsAppId),
       check_name: z.literal('osstack/verify-actions'),
       workflow_path: z.literal('.github/workflows/osstack-verify.yml'),
       workflow_blob_sha: z.string().regex(/^[0-9a-f]{40}$/u),
@@ -44,8 +45,8 @@ const configSchema = z
 export interface MergerConfig extends MergerRegistry {
   readonly live?: z.infer<typeof liveSchema>;
   readonly inspection_evidence: boolean;
-  /** The owner reviewer: the first (today the only) counted approver's user id. */
-  readonly owner_reviewer_id: number;
+  /** The first entry of `counted_approvers`. For a colleague's repository this is that repository's primary maintainer. */
+  readonly primary_reviewer_id: number;
   /** Registered check producers (App ids of `required_checks`, sorted, de-duplicated); App B is separate (`evidence_app_id`). */
   readonly producers: readonly number[];
 }
@@ -108,7 +109,7 @@ export async function loadMergerConfig(home: string): Promise<MergerConfig | und
     main_update_ruleset_id: c.main_update_ruleset_id,
     mission_ruleset_ids: [...c.mission_ruleset_ids].sort((a, b) => a - b),
     inspection_evidence: c.inspection_evidence,
-    owner_reviewer_id: approvers[0] as number,
+    primary_reviewer_id: approvers[0] as number,
     producers: [...new Set(c.required_checks.map((r) => r.app_id))].sort((a, b) => a - b),
   };
 }

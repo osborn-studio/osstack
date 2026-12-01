@@ -34,7 +34,7 @@ describe('loadMergerConfig', () => {
     const c = await load(good);
     expect(c).toMatchObject({
       repository: 'o/r', base_ref: 'main', publisher: { actor_id: 1001, app_id: 11 }, merger: { actor_id: 1005, app_id: 15 }, evidence_app_id: 12,
-      owner_reviewer_id: 269, producers: [15368], main_quality_ruleset_id: 100, main_update_ruleset_id: 200, mission_ruleset_ids: [301, 302], inspection_evidence: false,
+      primary_reviewer_id: 269, producers: [15368], main_quality_ruleset_id: 100, main_update_ruleset_id: 200, mission_ruleset_ids: [301, 302], inspection_evidence: false,
     });
     expect(c?.required_checks).toHaveLength(2);
   });

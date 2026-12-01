@@ -18,7 +18,7 @@ export const MIN = 60_000;
 export const canonical = (v: unknown): string => Array.isArray(v) ? `[${v.map(canonical).join(',')}]`
   : v !== null && typeof v === 'object' ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical((v as Record<string, unknown>)[k])}`).join(',')}}` : JSON.stringify(v);
 
-export const config = (over: Partial<MergerConfig> = {}): MergerConfig => ({ ...registry, inspection_evidence: false, owner_reviewer_id: OWNER, producers: [APP.actions], ...over });
+export const config = (over: Partial<MergerConfig> = {}): MergerConfig => ({ ...registry, inspection_evidence: false, primary_reviewer_id: OWNER, producers: [APP.actions], ...over });
 
 /** The `delivery_evidence` payload the runner writes (contained-mission-runner.ts), digest included. */
 export function evidencePayload(m: { mission_id: string; spec_digest: string }, over: Record<string, unknown> = {}, pr = 7, branch = BRANCH): Record<string, unknown> {

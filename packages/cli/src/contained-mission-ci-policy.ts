@@ -2,6 +2,7 @@ import { z } from 'zod';
 import sandbox from '#ci-repositories/osborn-studio__osstack-bridge-sandbox.json' with { type: 'json' };
 import pilot from '#ci-repositories/osborn-studio__osstack.json' with { type: 'json' };
 import alpha from '#ci-repositories/osborn-studio__osbornalpha.json' with { type: 'json' };
+import { CONTAINED_MISSION_ORG } from './contained-mission-org.js';
 
 export interface WorkflowBinding {
   readonly workflowId: number;
@@ -42,7 +43,10 @@ const job = z.object({
 }).strict();
 const common = z.object({
   repository: z.string().regex(/^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*$/u),
-  repository_id: id, publisher_actor_id: id, actions_app_id: id, workflow, jobs: z.array(job).nonempty(),
+  repository_id: id,
+  publisher_actor_id: z.literal(CONTAINED_MISSION_ORG.publisherActorId),
+  actions_app_id: z.literal(CONTAINED_MISSION_ORG.actionsAppId),
+  workflow, jobs: z.array(job).nonempty(),
 }).strict();
 const entry = z.discriminatedUnion('kind', [
   common.extend({ kind: z.literal('sandbox') }),

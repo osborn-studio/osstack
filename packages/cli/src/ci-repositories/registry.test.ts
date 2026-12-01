@@ -256,6 +256,8 @@ describe('reviewed CI repositories', () => {
     ['unsafe ID', { ...pilot, repository_id: 2 ** 53 }],
     ['invalid actor', { ...pilot, publisher_actor_id: -1 }],
     ['invalid app', { ...pilot, actions_app_id: '15368' }],
+    ['mismatched publisher actor', { ...pilot, publisher_actor_id: pilot.publisher_actor_id + 1 }],
+    ['mismatched Actions app', { ...sandbox, actions_app_id: sandbox.actions_app_id + 1 }],
     ['invalid workflow path', { ...pilot, workflow: { ...pilot.workflow, path: '../ci.yml' } }],
     ['invalid workflow blob', { ...pilot, workflow: { ...pilot.workflow, blob: 'abc' } }],
     ['unknown workflow field', { ...pilot, workflow: { ...pilot.workflow, ref: 'HEAD' } }],
