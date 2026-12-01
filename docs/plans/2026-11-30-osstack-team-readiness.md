@@ -69,7 +69,7 @@
 | 节点 | 内容 | 前置 | 验收 |
 |---|---|---|---|
 | **T1 首次启动** | 1) 核对并修好从 npm 安装（不是开发 checkout）时的首次启动：`osstack serve --install` 在全新 HOME 下能写好 `control-plane.json` 并通过保护检查；`--no-load` 时也能写好（只写文件，不碰 launchd）。2) 从 npm 安装直接跑 `osstack serve` 而默认目录没有声明时，报错改成指向 `osstack serve --install` 的一句话，并保留原错误码。3) 核对 `npm install -g` 升级覆盖安装目录后 role 文件是否丢失，丢失时 daemon 的报错要指向 `osstack upgrade` 或 `osstack serve --install`。4) `scripts/smoke-npm-install.mjs` 增加“默认 HOME”场景：隔离 HOME、`serve --install --no-load`、前台 `serve`、`status` 显示在跑。开发 checkout 的保护行为不变 | 无 | 新增场景在 CI 通过；原有保护测试不变 |
-| **T2 安装文档与入门指南** | 1) README 的安装命令改用 `@latest`，去掉写死的版本号和“已核对”日期，改为“用 `npm view @osstack/cli version` 查”。2) `install-upgrade*.md` 同样处理。3) 新增 `docs/guides/team-onboarding.md` 和 `.en.md`：前置条件分三档（基础：Node、gh 登录；Agent：Codex/Claude/Kimi 各自登录；Mission：Docker 等，并说明 Mission 由服务主机运行，同事不用装），安装、首次启动、自检、升级、卸载，以及“不要拿开发 checkout 跑默认目录”。4) README 加入口 | T1（首次启动的命令要以 T1 为准） | 按指南在隔离 HOME 里从头走一遍能用 |
+| **T2 安装文档与入门指南** | 1) README 的 `@osstack/cli@X.Y.Z` 由 `scripts/version-packages.mjs` 随发布同步、`scripts/release-facts.mjs` 核对，保留不动；只把不随发布同步的“版本边界”一句改成不写版本号，并加首次启动一句和入门指南链接。2) `install-upgrade*.md` 去掉 2026-10-25 的发布状态和写死的 0.22.1，安装命令改用 `@latest`。3) 新增 `docs/guides/team-onboarding.md` 和 `.en.md`：前置条件分三档（基础：Node、gh 登录；Agent：Codex/Claude/Kimi 各自登录；Mission：Docker 等，并说明 Mission 由服务主机运行，同事不用装），安装、首次启动、自检、升级、卸载，以及“不要拿开发 checkout 跑默认目录”。4) README 加入口 | T1（首次启动的命令要以 T1 为准） | 按指南在隔离 HOME 里从头走一遍能用 |
 | **T3 去掉发布代码里的个人痕迹** | 1) `osstack init` 的链接改为 `https://github.com/osborn-studio/osstack`。2) `bin.ts` 里旧仓库名集中成一个常量 `osborn-studio/osstack`。3) loop 发布器去掉负责人硬盘上的默认路径：没配置时给出明确错误，不猜路径。4) `RELEASING.md` 的仓库名更新。5) 加一条确定性检查（U6 风格）：`packages/*/src` 的非测试文件不得出现 `/Volumes/AIMATE_WORK` 和 `gilosbornhello/osstack` | 无 | 新检查在 CI 通过；`osstack init` 的快照测试更新 |
 | **T5 B 的设计** | 设计文档：仓库登记从代码常量改为服务主机配置（仓库、仓库 id、工作流、App、ruleset，由主机所有者登记，沙箱常量保留为默认值）；同事批准的计入规则（D4）；同事的仓库如何接入（App 安装、ruleset、`osstack-verify.yml`）；通知发给谁（现在只发负责人的 Grok Bot）；ADR-005 的更新。列出需要负责人拍板的问题 | 无 | 负责人逐条决定后再拆实现节点 |
 | T6… | B 的实现节点，由 T5 拆出 | T5 | — |
@@ -92,7 +92,7 @@
 
 | 节点 | 状态 | 依据 |
 |---|---|---|
-| T1 | 未开始 | |
-| T2 | 未开始 | |
+| T1 | 进行中 | Codex 已改完，门禁复跑中 |
+| T2 | PR #589 | 待 T1 合并后合并 |
 | T3 | 未开始 | |
-| T5 | 未开始 | |
+| T5 | PR #588 | 设计 |
