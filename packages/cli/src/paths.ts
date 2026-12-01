@@ -9,6 +9,7 @@
 //   backups/            state.db snapshots taken before upgrades
 //   logs/               daemon + upgrade logs
 
+import { homedir } from "node:os";
 import { join } from "node:path";
 
 export function osstackHome(): string {
@@ -37,4 +38,10 @@ export function backupsDir(): string {
 
 export function logsDir(): string {
   return join(osstackHome(), "logs");
+}
+
+export function daemonPlistPath(): string {
+  const directory = process.env["OSSTACK_LAUNCH_AGENTS_DIR"]
+    ?? join(homedir(), "Library", "LaunchAgents");
+  return join(directory, "ai.osstack.daemon.plist");
 }

@@ -11,6 +11,7 @@ import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import {
   assertDbAccessAllowed,
+  cliDistLayout,
   ControlPlaneGuardError,
   assertServeAllowed,
   defaultOsstackHome,
@@ -7330,7 +7331,7 @@ Options:
       const powerPolicy = rawPowerPolicy;
       if (
         !args.includes("--bin")
-        && isDevelopmentCliDist(binPath)
+        && cliDistLayout(binPath) === "development"
       ) {
         let explicitlyStable = false;
         let stableGuardFailure = "development dist is not stable-serving";
@@ -7780,17 +7781,6 @@ async function isLaunchAgentLoaded(): Promise<boolean> {
 
 function defaultOsstackBinPath(): string {
   return process.env["OSSTACK_CLI"] ?? process.argv[1] ?? "osstack";
-}
-
-function isDevelopmentCliDist(binPath: string): boolean {
-  const resolved = (() => {
-    try {
-      return realpathSync(binPath);
-    } catch {
-      return resolve(binPath);
-    }
-  })();
-  return resolved.endsWith(join("packages", "cli", "dist", "bin.js"));
 }
 
 function plistEnvironmentValue(
