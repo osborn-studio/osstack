@@ -219,6 +219,19 @@ test("owner strings report the location of each personal reference in shipped so
   ]));
 });
 
+test("owner strings skip private packages and report the same reference in public packages", () => {
+  const reference = "gilosbornhello/osstack";
+  const files = {
+    "packages/internal/package.json": JSON.stringify({ private: true }),
+    "packages/internal/src/site.ts": reference,
+    "packages/public/package.json": JSON.stringify({ private: false }),
+    "packages/public/src/site.ts": reference,
+  };
+  fixture(files, root => assert.deepEqual(ownerStringViolations(root, Object.keys(files)), [
+    "packages/public/src/site.ts:1: remove former GitHub repository reference from shipped source",
+  ]));
+});
+
 test("owner strings accept the organization repository and ignore test helpers and fixtures", () => {
   const files = { "packages/demo/src/site.ts": "https://github.com/osborn-studio/osstack" };
   for (const path of ["a.test.ts", "a.testkit.ts", "nested/__fixtures__/a.ts", "fixtures/a.md", "test-utils/a.ts", "test-utils.ts"]) {

@@ -561,9 +561,15 @@ export function ownerStringViolations(root, files) {
     ["owner disk", /\/Volumes\/AIMATE_WORK/g],
     ["former GitHub repository", /gilosbornhello\/osb?stack/g],
   ];
+  const privatePackages = new Map();
   const inScope = file => {
-    const [parent, , source, ...parts] = file.split("/");
-    return parent === "packages" && source === "src"
+    const [parent, pkg, source, ...parts] = file.split("/");
+    if (parent !== "packages" || source !== "src") return false;
+    if (!privatePackages.has(pkg)) {
+      const manifest = join(root, "packages", pkg, "package.json");
+      privatePackages.set(pkg, existsSync(manifest) && JSON.parse(readFileSync(manifest, "utf8")).private === true);
+    }
+    return !privatePackages.get(pkg)
       && !parts.some(part => ["__fixtures__", "fixtures", "test-utils"].includes(part))
       && !/\.(?:test|testkit)\.ts$/.test(file)
       && !/^test-utils\.[cm]?[jt]sx?$/.test(basename(file));
