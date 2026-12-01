@@ -4,28 +4,24 @@
 
 ## 发布状态
 
-2026-10-25（北京时间）核对：npm `latest` 为 `@osstack/cli@0.22.1`，对应 main 提交 `37136bd17578865cfc965cbe814629d1a77d72e7`。Firstmate 能力工作已整合。24 项映射使用新增命令及既有机制，不代表 24 条独立子命令。
-
-main CI 已通过：5,779 项测试通过、7 项跳过。macOS 发布运行有 5,781 项测试通过、5 项跳过，所有发布前检查通过。其 OIDC 上传返回 E404，随后使用维护者已验证的 npm 账号，从同一提交完成发布。自动 OIDC 发布失败仍是独立的发布流程问题，不能把该次工作流称为成功。
-
-发布后验证：19 个公开包的版本、依赖与 `latest` 标签检查全部通过。19 个压缩包均可下载，SHA-512 与 registry 记录一致。在隔离 npm prefix 中从公共 registry 安装 CLI 0.22.1，11 项安装及命令检查通过，`loop doctor` 返回 `ok: true`。这不涉及远程服务器升级。
-
-[main CI](https://github.com/osborn-studio/osstack/actions/runs/40169983929) · [macOS 检查与 OIDC 失败记录](https://github.com/osborn-studio/osstack/actions/runs/40169983974)
+当前版本以 npm 为准：`npm view @osstack/cli version`。仓库 README 的版本号随每次发布同步。新同事从零开始请先看[新同事上手指南](team-onboarding.md)。
 
 ## 安装或更新 CLI
 
-本指南的安装检查使用 Node.js 22 LTS。在每台目标主机执行：
+在每台目标主机执行（Node.js 22 或 24）：
 
 ```sh
 node --version
 npm view @osstack/cli version --registry=https://registry.npmjs.org/
-npm install -g @osstack/cli@0.22.1 --registry=https://registry.npmjs.org/
+npm install -g @osstack/cli@latest --registry=https://registry.npmjs.org/
 command -v osstack
 osstack --version
 osstack --help
 ```
 
-期望版本：`osstack 0.22.1`。明确希望安装最新发行版时，可将 `@0.22.1` 改为 `@latest`。npm 安装只更新当前 npm prefix。Codex 和 Claude Code 必须通过各自执行环境的 PATH 找到新程序。如果仍报告旧版本，请在对应执行环境运行 `command -v osstack`。CLI 更新不代表既有 daemon 已重启。
+期望版本：与 `npm view @osstack/cli version` 一致。需要固定版本时，把 `@latest` 换成具体版本号。npm 安装只更新当前 npm prefix。Codex 和 Claude Code 必须通过各自执行环境的 PATH 找到新程序。如果仍报告旧版本，请在对应执行环境运行 `command -v osstack`。CLI 更新不代表既有 daemon 已重启。
+
+第一次在这台主机上使用默认目录 `~/.osstack` 时，先运行一次 `osstack serve --install`（不注册 launchd 时用 `--no-load`）。它写入角色声明，之后 daemon 才能使用默认目录；直接运行 `osstack serve` 会以退出码 78 拒绝并给出这条命令。用 `npm install -g` 升级会删掉这份声明，之后需要再运行一次 `osstack serve --install`；用 `osstack upgrade` 升级则会保留。
 
 检查需要使用的命令：
 

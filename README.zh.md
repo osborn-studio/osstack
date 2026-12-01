@@ -68,7 +68,7 @@ Firstmate 的 24 项能力映射已整合到 main，自 CLI 0.22.1 起随包发�
 | License | MIT |
 | Monorepo | 22 个 workspace package |
 
-**版本边界：** CLI 0.23.0 已在 npm 发布。请在每台主机上运行 `osstack --version`，确认实际安装版本。更新 npm 包不会自动重启 daemon，也不会升级其他服务器。请参阅[安装与部署检查](docs/guides/install-upgrade.md)。
+**版本边界：** 请在每台主机上运行 `osstack --version`，确认实际安装版本。更新 npm 包不会自动重启 daemon，也不会升级其他服务器。请参阅[安装与部署检查](docs/guides/install-upgrade.md)。
 
 ## 当前能力范围
 
@@ -158,6 +158,8 @@ osstack 0.24.0
 ```
 
 如果 npm 提示 `allow-scripts`，随后 `osstack` 无法加载 `better-sqlite3`，说明 npm 跳过了原生模块编译。请用 `npm install -g @osstack/cli@0.24.0 --allow-scripts=better-sqlite3,protobufjs` 重新安装。
+
+第一次让 daemon 使用默认目录 `~/.osstack` 之前，先运行一次 `osstack serve --install`（不注册 launchd 时加 `--no-load`）。在此之前直接运行 `osstack serve` 会被拒绝。第一次用 osstack？请看[新同事上手指南](docs/guides/team-onboarding.md)。
 
 ### 使用 macOS 单文件 archive
 

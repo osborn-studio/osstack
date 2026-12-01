@@ -70,7 +70,7 @@ The mappings above describe existing commands. Unified engineering-agent orchest
 | License | MIT |
 | Monorepo | 22 workspace packages |
 
-**Release boundary:** CLI 0.23.0 is published on npm. Check `osstack --version` on each host to confirm its installed version. A package update does not restart a daemon or upgrade another server. See [installation and deployment checks](docs/guides/install-upgrade.en.md).
+**Release boundary:** check `osstack --version` on each host to confirm its installed version. A package update does not restart a daemon or upgrade another server. See [installation and deployment checks](docs/guides/install-upgrade.en.md).
 
 ## Current Capability Map
 
@@ -182,6 +182,8 @@ osstack 0.24.0
 ```
 
 If npm reports `allow-scripts` and `osstack` then fails to load `better-sqlite3`, npm skipped the native build. Reinstall with `npm install -g @osstack/cli@0.24.0 --allow-scripts=better-sqlite3,protobufjs`.
+
+Before the first daemon start on the default home `~/.osstack`, run `osstack serve --install` once (add `--no-load` to skip launchd). Plain `osstack serve` is refused until then. New to osstack? Read the [getting-started guide for colleagues](docs/guides/team-onboarding.en.md).
 
 ### macOS Single-Binary Archive
 
