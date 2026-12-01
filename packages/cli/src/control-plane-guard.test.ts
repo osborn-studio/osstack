@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach, afterEach } from "vitest";
+import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
 import { existsSync, mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -6,8 +6,16 @@ import { assertServeAllowed, ControlPlaneGuardError, loadRoleFile, reserveHome, 
 
 let root: string;
 const DEFAULT = "/fake/home/.osstack";
-beforeEach(() => { root = mkdtempSync(join(tmpdir(), "cpg-")); });
-afterEach(() => { rmSync(root, { recursive: true, force: true }); });
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), "cpg-"));
+  vi.stubEnv("HOME", root);
+  vi.stubEnv("OSSTACK_HOME", join(root, ".osstack"));
+  vi.stubEnv("OSSTACK_LAUNCH_AGENTS_DIR", join(root, "Library/LaunchAgents"));
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  rmSync(root, { recursive: true, force: true });
+});
 
 const declare = (v: unknown) => writeFileSync(join(root, "control-plane.json"), JSON.stringify(v));
 
@@ -17,6 +25,29 @@ describe("control-plane boot guard (G1.2, incident 2026-07-18)", () => {
       .toThrowError(ControlPlaneGuardError);
     try { assertServeAllowed({ checkoutRoot: root, osstackHome: DEFAULT, defaultHome: DEFAULT }); }
     catch (e) { expect((e as ControlPlaneGuardError).code).toBe("undeclared_checkout_on_default_home"); }
+  });
+
+  it("preserves the default-home guard code for a package install", () => {
+    const checkoutRoot = join(root, "lib/node_modules/@osstack/cli/dist");
+    expect(() => assertServeAllowed({ checkoutRoot, osstackHome: DEFAULT, defaultHome: DEFAULT }))
+      .toThrowError(expect.objectContaining({ code: "undeclared_checkout_on_default_home" }));
+  });
+
+  it("keeps the original default-home refusal for a development dist", () => {
+    const checkoutRoot = join(root, "packages/cli/dist");
+    expect(() => assertServeAllowed({ checkoutRoot, osstackHome: DEFAULT, defaultHome: DEFAULT }))
+      .toThrowError(expect.objectContaining({
+        code: "undeclared_checkout_on_default_home",
+        message: "this checkout has no control-plane.json role declaration and may NOT serve the default (stable) OSSTACK_HOME; point OSSTACK_HOME at a dev/test home, or deploy this checkout properly (the deploy step writes the untracked role file)",
+      }));
+  });
+
+  it("keeps a reserved non-default home off limits to an undeclared npm install", () => {
+    const checkoutRoot = join(root, "lib/node_modules/@osstack/cli/dist");
+    const home = join(root, "reserved");
+    reserveHome(home);
+    expect(() => assertServeAllowed({ checkoutRoot, osstackHome: home, defaultHome: DEFAULT }))
+      .toThrowError(expect.objectContaining({ code: "home_not_allowed", message: expect.stringMatching(/RESERVED[^\n]*$/) }));
   });
 
   it("allows an undeclared checkout on an explicit NON-default home (dev harnesses)", () => {

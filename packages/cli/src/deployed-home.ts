@@ -16,17 +16,12 @@
 
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadRoleFile } from "./control-plane-guard.js";
+import { daemonPlistPath } from "./paths.js";
 
-const LAUNCHD_LABEL = "ai.osstack.daemon";
-
-export function daemonPlistPath(): string {
-  const directory = process.env["OSSTACK_LAUNCH_AGENTS_DIR"]
-    ?? join(homedir(), "Library", "LaunchAgents");
-  return join(directory, `${LAUNCHD_LABEL}.plist`);
-}
+export { daemonPlistPath };
 
 export interface DeployedEnv {
   home: string;
