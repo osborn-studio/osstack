@@ -14,8 +14,17 @@
 
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { assertManagedHomeMarker } from "./managed-home-guard.js";
+import { daemonPlistPath } from "./paths.js";
 import { homedir } from "node:os";
-import { basename, dirname, resolve } from "node:path";
+import { basename, dirname, join, resolve, sep } from "node:path";
+
+export function cliDistLayout(binPath: string): "development" | "package" | "other" {
+  let resolved = resolve(binPath);
+  try { resolved = realpathSync(binPath); } catch { /* --no-load accepts a future binary */ }
+  if (resolved.endsWith(join("packages", "cli", "dist", "bin.js"))) return "development";
+  if (resolved.endsWith(sep + join("node_modules", "@osstack", "cli", "dist", "bin.js"))) return "package";
+  return "other";
+}
 
 export interface ControlPlaneRole {
   /** Declared role of this checkout. Only "stable-serving" may serve the default home. */
@@ -127,9 +136,15 @@ export function assertServeAllowed(opts: {
       );
     }
     if (home === defaultHome) {
+      let hint = "";
+      if (cliDistLayout(resolve(opts.checkoutRoot, "bin.js")) === "package") {
+        hint = existsSync(daemonPlistPath()) || existsSync(resolve(home, "managed-consumer.json"))
+          ? "\nThe role file was removed by a package upgrade. Run `osstack serve --install` again (or use `osstack upgrade` next time)."
+          : "\nRun `osstack serve --install` once to set up the daemon for ~/.osstack (or `osstack serve --install --no-load` to only write the files).";
+      }
       throw new ControlPlaneGuardError(
         "undeclared_checkout_on_default_home",
-        "this checkout has no control-plane.json role declaration and may NOT serve the default (stable) OSSTACK_HOME; point OSSTACK_HOME at a dev/test home, or deploy this checkout properly (the deploy step writes the untracked role file)",
+        "this checkout has no control-plane.json role declaration and may NOT serve the default (stable) OSSTACK_HOME; point OSSTACK_HOME at a dev/test home, or deploy this checkout properly (the deploy step writes the untracked role file)" + hint,
       );
     }
     return { role: "undeclared-dev", homeCategory: "custom" };

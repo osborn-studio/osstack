@@ -360,18 +360,6 @@
     "reason": "Smoke script creates a disposable environment for its end-to-end check."
   },
   {
-    "file": "scripts/smoke-npm-install.mjs",
-    "expression": "mkdtemp(join(tmpdir(), \"osstack-npm-smoke-\"))",
-    "count": 1,
-    "reason": "Smoke script creates a disposable environment for its end-to-end check."
-  },
-  {
-    "file": "scripts/smoke-npm-install.mjs",
-    "expression": "tmpdir()",
-    "count": 1,
-    "reason": "Smoke script creates a disposable environment for its end-to-end check."
-  },
-  {
     "file": "scripts/smoke-npm-package-artifacts.mjs",
     "expression": "mkdtemp(join(tmpdir(), \"osstack-package-artifacts-smoke-\"))",
     "count": 1,

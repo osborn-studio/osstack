@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, readdir, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { createScratchDir } from "./lib/scratch.mjs";
 import { join } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -12,7 +13,10 @@ if (selfTest) {
   process.exit(0);
 }
 
-const tempRoot = await mkdtemp(join(tmpdir(), "osstack-npm-smoke-"));
+const tempRoot = await createScratchDir("smoke", "npm-install");
+// Keep socket paths short even when the scratch volume is deeply nested.
+const shortRoot = join("/tmp", `osstack-h-${randomUUID().slice(0, 8)}`);
+await symlink(tempRoot, shortRoot, "dir");
 const packDir = join(tempRoot, "packs");
 const prefix = join(tempRoot, "prefix");
 const workspace = join(tempRoot, "workspace");
@@ -48,11 +52,20 @@ try {
 
   run("npm", ["install", "-g", "--prefix", prefix, ...tarballs], { cwd: root });
   const osstackBin = join(prefix, "bin", "osstack");
+  process.env.HOME = join(tempRoot, "user");
+  await mkdir(process.env.HOME);
+  process.env.OSSTACK_HOME = osstackHome;
+  delete process.env.OSSTACK_SOCKET;
+  delete process.env.OSSTACK_CLI;
+  delete process.env.OSSTACK_MANAGED_INSTALLATION;
+  process.env.OSSTACK_LAUNCH_AGENTS_DIR = launchAgentsDir;
   const installedCliVersion = run(osstackBin, ["--version"], {
     cwd: root,
     capture: true,
   }).stdout;
   await mkdir(workspace, { recursive: true });
+
+  await checkDefaultHome(osstackBin, installedCliVersion);
 
   const launchdEnv = {
     ...process.env,
@@ -153,7 +166,7 @@ try {
     // authorization contract instead of asking the binary to serve an
     // undeclared second home.
     OSSTACK_HOME: osstackHome,
-    OSSTACK_SOCKET: join(tempRoot, "cockpit.sock"),
+    OSSTACK_SOCKET: join(shortRoot, "cockpit.sock"),
     OSSTACK_UPDATE_CHECK: "0",
   };
   installedDaemon = await startInstalledDaemon(osstackBin, cockpitEnv, installedCliVersion);
@@ -476,15 +489,44 @@ try {
     knowledgeCloudChild.kill("SIGTERM");
   }
   if (process.env["OSSTACK_KEEP_NPM_SMOKE"] !== "1") {
+    await rm(shortRoot, { force: true });
     await rm(tempRoot, { recursive: true, force: true });
   } else {
-    console.error(`kept smoke directory: ${tempRoot}`);
+    console.error(`kept smoke directory: ${shortRoot} -> ${tempRoot}`);
   }
 }
 
-async function startInstalledDaemon(command, env, cliVersionOutput) {
+async function checkDefaultHome(command, cliVersion) {
+  const env = { ...process.env, HOME: join(shortRoot, "first-run"), OSSTACK_UPDATE_CHECK: "0" };
+  delete env.OSSTACK_HOME;
+  delete env.OSSTACK_LAUNCH_AGENTS_DIR;
+  await mkdir(env.HOME);
+  const options = { cwd: workspace, capture: true, env };
+  const refused = run(command, ["serve"], { ...options, allowFailure: true, timeout: 8_000 });
+  if (refused.status !== 78) throw new Error(`expected serve to refuse with 78: ${refused.stderr}`);
+  assertIncludes(refused.stderr, "Run `osstack serve --install` once", "first run must explain setup");
+
+  const install = run(command, ["serve", "--install", "--no-load", "--json"], options);
+  const result = JSON.parse(install.stdout);
+  if (!result.installed || !result.load_skipped || result.home !== join(env.HOME, ".osstack")) {
+    throw new Error(`default-home installation failed: ${install.stdout}`);
+  }
+  const daemon = await startInstalledDaemon(command, env, cliVersion, workspace);
+  try {
+    const status = run(command, ["status"], options);
+    if (!/^daemon_version:\s+\S+/m.test(status.stdout)) {
+      throw new Error(`default-home daemon missing from status: ${status.stdout}`);
+    }
+  } finally {
+    await daemon.stop();
+  }
+  // Return this disposable package to its fresh state for the custom-home scenario.
+  await rm(join(prefix, "lib/node_modules/@osstack/cli/dist/control-plane.json"));
+}
+
+async function startInstalledDaemon(command, env, cliVersionOutput, cwd = root) {
   const child = spawn(command, ["serve"], {
-    cwd: root,
+    cwd,
     env,
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -502,7 +544,7 @@ async function startInstalledDaemon(command, env, cliVersionOutput) {
       throw new Error(`installed daemon exited early with ${child.exitCode}\nstdout:\n${stdout}\nstderr:\n${stderr}`);
     }
     const health = run(command, ["health", "--json"], {
-      cwd: root,
+      cwd,
       capture: true,
       env,
       allowFailure: true,
@@ -581,6 +623,7 @@ function run(command, args, options = {}) {
     cwd: options.cwd,
     env: options.env,
     encoding: "utf-8",
+    timeout: options.timeout,
     stdio: options.capture ? ["ignore", "pipe", "pipe"] : "inherit",
   });
   if (result.status !== 0 && options.allowFailure !== true) {
@@ -588,6 +631,7 @@ function run(command, args, options = {}) {
     throw new Error(`${command} ${args.join(" ")} failed with ${result.status}${output ? `\n${output}` : ""}`);
   }
   return {
+    status: result.status,
     stdout: result.stdout ?? "",
     stderr: result.stderr ?? "",
   };
