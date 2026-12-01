@@ -69,7 +69,7 @@ import type {
 } from "./cockpit-tui.js";
 import { applyDeployedEnvDefaults } from "./deployed-home.js";
 import { logsDir, osstackHome, resolveSocketPath } from "./paths.js";
-import { PROTOCOL_VERSION, VERSION } from "./version.js";
+import { OSSTACK_GITHUB_REPOSITORY, PROTOCOL_VERSION, VERSION } from "./version.js";
 import type { UpdateCheckCache } from "./update-check.js";
 import type { LoopProbeObservationResultV1 } from "./loop-probe-observer.js";
 import type { LoopNeatFinalizerResultV1 } from "./loop-neat-finalizer.js";
@@ -3546,7 +3546,7 @@ async function releaseGitHubActionsRunnerBlock(runId: number): Promise<{ kind: "
   try {
     const { stdout: jobsOutput } = await execFileAsync("gh", [
       "api",
-      `repos/gilosbornhello/osstack/actions/runs/${runId}/jobs`,
+      `repos/${OSSTACK_GITHUB_REPOSITORY}/actions/runs/${runId}/jobs`,
     ], { timeout: 10_000 });
     const jobs = JSON.parse(jobsOutput) as {
       jobs?: Array<{
@@ -3567,7 +3567,7 @@ async function releaseGitHubActionsRunnerBlock(runId: number): Promise<{ kind: "
     try {
       const { stdout: annotationsOutput } = await execFileAsync("gh", [
         "api",
-        `repos/gilosbornhello/osstack/check-runs/${failedJob.id}/annotations`,
+        `repos/${OSSTACK_GITHUB_REPOSITORY}/check-runs/${failedJob.id}/annotations`,
       ], { timeout: 10_000 });
       const annotations = JSON.parse(annotationsOutput) as Array<{ message?: string }>;
       const annotation = annotations.find((item) =>
@@ -4008,14 +4008,14 @@ function releaseActionPlan(result: ReleaseDoctorResult, options: { proofDir?: st
       && missingSecrets.includes("EDGEONE_API_TOKEN")
       && missingSecrets.includes("EDGEONE_DEPLOY_HOOK_URL")
       ? [
-        "gh secret set EDGEONE_API_TOKEN --repo gilosbornhello/osstack --body \"$EDGEONE_API_TOKEN\"",
-        "# Optional fallback: gh secret set EDGEONE_DEPLOY_HOOK_URL --repo gilosbornhello/osstack --body \"$EDGEONE_DEPLOY_HOOK_URL\"",
+        `gh secret set EDGEONE_API_TOKEN --repo ${OSSTACK_GITHUB_REPOSITORY} --body "$EDGEONE_API_TOKEN"`,
+        `# Optional fallback: gh secret set EDGEONE_DEPLOY_HOOK_URL --repo ${OSSTACK_GITHUB_REPOSITORY} --body "$EDGEONE_DEPLOY_HOOK_URL"`,
       ]
       : []),
     ...(Array.isArray(missingSecrets)
       ? SINGLE_BINARY_RELEASE_SECRETS
         .filter((secret) => missingSecrets.includes(secret))
-        .map((secret) => `gh secret set ${secret} --repo gilosbornhello/osstack --body "$${secret}"`)
+        .map((secret) => `gh secret set ${secret} --repo ${OSSTACK_GITHUB_REPOSITORY} --body "$${secret}"`)
       : []),
     ...(latestVersionPrCiConclusion === "action_required"
       ? [
@@ -4026,7 +4026,7 @@ function releaseActionPlan(result: ReleaseDoctorResult, options: { proofDir?: st
     ...(result.checks.find((check) => check.id === "npm_package_bootstrap")?.status === "error"
       ? [
         "Publish each missing package's first version manually from an authorized npm account.",
-        "Configure gilosbornhello/osstack and release.yml as that package's npm Trusted Publisher with publish permission.",
+        `Configure ${OSSTACK_GITHUB_REPOSITORY} and release.yml as that package's npm Trusted Publisher with publish permission.`,
       ]
       : []),
     ...releaseGitHubActionsOperatorCommands(result.checks.find((check) => check.id === "github_actions")),
@@ -4102,8 +4102,8 @@ function releaseActionPlan(result: ReleaseDoctorResult, options: { proofDir?: st
       ? ["osstack release doctor --target single-binary --json"]
       : []),
     ...(!releaseTargetIncludesSingleBinary(result.target) ? [] : [
-      "gh release view v<version> --repo gilosbornhello/osstack",
-      "gh release download v<version> --repo gilosbornhello/osstack --pattern 'osstack-*.tar.gz' --pattern 'osstack-*.archive.json' --pattern 'osstack-*.sbom.spdx.json' --pattern 'sha256sums.txt'",
+      `gh release view v<version> --repo ${OSSTACK_GITHUB_REPOSITORY}`,
+      `gh release download v<version> --repo ${OSSTACK_GITHUB_REPOSITORY} --pattern 'osstack-*.tar.gz' --pattern 'osstack-*.archive.json' --pattern 'osstack-*.sbom.spdx.json' --pattern 'sha256sums.txt'`,
       "test -s osstack-*.archive.json && test -s osstack-*.sbom.spdx.json",
       "tar -xzf osstack-*.tar.gz",
       "shasum -a 256 -c sha256sums.txt",
@@ -4281,7 +4281,7 @@ function renderReleaseHandoffNextActionsScript(input: {
     "It does not execute secret writes, npm publishing, EdgeOne deployment, or validation commands.",
     "Remote workflow commands consume GitHub Actions minutes.",
     "Use local validation first, then trigger one remote workflow only when ready.",
-    "If a workflow was started by mistake, cancel it with: gh run cancel <run-id> --repo gilosbornhello/osstack",
+    `If a workflow was started by mistake, cancel it with: gh run cancel <run-id> --repo ${OSSTACK_GITHUB_REPOSITORY}`,
     "",
     `Target: ${input.target}`,
     `Cloud URL: ${input.cloudUrl}`,
@@ -4453,7 +4453,7 @@ function parseNpmPackageSummary(raw: string, packagePath: string): {
   const name = requiredString(parsed, "name", packagePath);
   const publishConfig = parsed["publishConfig"];
   const repository = parsed["repository"];
-  let repositoryUrl = "https://github.com/gilosbornhello/osstack.git";
+  let repositoryUrl = `https://github.com/${OSSTACK_GITHUB_REPOSITORY}.git`;
   if (isRecord(repository) && typeof repository["url"] === "string" && repository["url"].length > 0) {
     repositoryUrl = repository["url"];
   } else if (typeof repository === "string" && repository.length > 0) {
@@ -4573,7 +4573,7 @@ async function createEdgeOneSetupSummary(
     kv_bindings: manifest.kv_bindings,
     include_files: manifest.include_files,
     console_checklist: [
-      "Create an EdgeOne Pages project connected to gilosbornhello/osstack.",
+      `Create an EdgeOne Pages project connected to ${OSSTACK_GITHUB_REPOSITORY}.`,
       "Configure the EdgeOne project to build from main.",
       `Use ${relative(assetRoot, manifestPath)} as the source of truth for runtime, healthcheck, storage paths, and official pack include paths.`,
       ...Object.entries(manifest.environment).map(([key, value]) => `Set EdgeOne runtime env ${key}=${value}.`),
@@ -4583,10 +4583,10 @@ async function createEdgeOneSetupSummary(
       `Record the production URL, expected default domain ${manifest.default_domain}, and health path ${manifest.healthcheck_path}.`,
     ],
     github_commands: [
-      `gh secret set ${manifest.deploy_secret} --repo gilosbornhello/osstack --body "$${manifest.deploy_secret}"`,
+      `gh secret set ${manifest.deploy_secret} --repo ${OSSTACK_GITHUB_REPOSITORY} --body "$${manifest.deploy_secret}"`,
       ...(manifest.fallback_deploy_secret === undefined
         ? []
-        : [`# Optional fallback: gh secret set ${manifest.fallback_deploy_secret} --repo gilosbornhello/osstack --body "$${manifest.fallback_deploy_secret}"`]),
+        : [`# Optional fallback: gh secret set ${manifest.fallback_deploy_secret} --repo ${OSSTACK_GITHUB_REPOSITORY} --body "$${manifest.fallback_deploy_secret}"`]),
     ],
     workflow_commands: [
       "gh workflow run \"Knowledge Cloud Deploy\" --ref main -f deploy=false",

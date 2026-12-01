@@ -24,8 +24,9 @@ describe("initProject", () => {
     ]));
     expect(second.created).toEqual([]);
     expect(second.skipped).toHaveLength(first.created.length);
-    await expect(readFile(join(root, "AGENTS.md"), "utf8"))
-      .resolves.toContain("This project is managed by **osstack**");
+    const agents = await readFile(join(root, "AGENTS.md"), "utf8");
+    expect(agents).toContain("This project is managed by **osstack**");
+    expect(agents).toContain("See https://github.com/osborn-studio/osstack for the runtime.");
     await expect(readFile(join(root, ".agent", "PROJECT_CONTEXT.md"), "utf8"))
       .resolves.toContain(`**Project:** ${basename(root)}`);
   });

@@ -17,6 +17,7 @@ function readPackageVersion(): string {
   return "0.0.0";
 }
 
+export const OSSTACK_GITHUB_REPOSITORY = "osborn-studio/osstack";
 export const VERSION: string = readPackageVersion();
 
 /**

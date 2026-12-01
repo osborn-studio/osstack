@@ -81,7 +81,7 @@ const KHAZIX_BASELINE = {
 } as const;
 
 const OSSTACK_SOURCE = {
-  source_url: "https://github.com/gilosbornhello/osstack/blob/8314e997f66ef0718276f518d72e34c56ba0ca16/AGENTS.md",
+  source_url: "https://github.com/osborn-studio/osstack/blob/8314e997f66ef0718276f518d72e34c56ba0ca16/AGENTS.md",
   source_commit: "8314e997f66ef0718276f518d72e34c56ba0ca16",
   source_sha256: "7421eeb956b0b2ac9441fffb30a8f824aad808aa2bdb8dcc781f946fdedfa0cb",
   license: "MIT",

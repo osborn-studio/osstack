@@ -8,9 +8,6 @@ import { z } from "zod";
 import type { PublishedAssetEvidence, Task } from "./types.js";
 import { safeAssetId, safeReleaseId, safeNamespace, safeStorageKey, redactReasons } from "./types.js";
 
-const DEFAULT_COMMAND =
-  "/Volumes/AIMATE_WORK/Developer/ClaudeCode/01_active/osborn-studio-skill-hub/tooling/osstack_publish.mjs";
-
 // ── Contract 1.1 ─────────────────────────────────────────────────────────
 
 export const PublishResult = z.object({
@@ -35,7 +32,7 @@ export type PublishResult = z.infer<typeof PublishResult>;
 
 export const PublishConfig = z.object({
   enabled: z.boolean().default(false),
-  command: z.string().default(DEFAULT_COMMAND),
+  command: z.string().optional(),
   gate: z.enum(["team", "client", "commercial"]).default("team"),
   push: z.boolean().default(true),
   onFailure: z.enum(["block", "warn"]).default("block"),
@@ -71,18 +68,16 @@ export async function runPublish(
   cfg: PublishConfig,
   deps: RunPublishDeps,
 ): Promise<PublishResult> {
-  const wait = deps.sleep ?? ((ms: number) => sleep(ms));
-  const argv = buildArgv(skillId, cfg);
-
-  const first = await execAndParse(skillId, argv, deps.runCommand);
-  if (first.status !== "busy") return first;
-
-  await wait(BUSY_RETRY_BACKOFF_MS);
-  return await execAndParse(skillId, argv, deps.runCommand);
-}
-
-function buildArgv(skillId: string, cfg: PublishConfig): string[] {
-  return [
+  if (!cfg.command?.trim()) {
+    return {
+      contract: "1.1",
+      status: "error",
+      id: skillId,
+      durationMs: 0,
+      reasons: ["publish_command_not_configured"],
+    };
+  }
+  const argv = [
     cfg.command,
     skillId,
     "--gate",
@@ -91,6 +86,13 @@ function buildArgv(skillId: string, cfg: PublishConfig): string[] {
     "--timeout-ms",
     String(cfg.apiVerifyTimeoutMs),
   ];
+  const wait = deps.sleep ?? ((ms: number) => sleep(ms));
+
+  const first = await execAndParse(skillId, argv, deps.runCommand);
+  if (first.status !== "busy") return first;
+
+  await wait(BUSY_RETRY_BACKOFF_MS);
+  return await execAndParse(skillId, argv, deps.runCommand);
 }
 
 async function execAndParse(

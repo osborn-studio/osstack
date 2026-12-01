@@ -556,6 +556,21 @@ function textFindings(root, files, patterns, inScope = () => true) {
   }
   return findings;
 }
+export function ownerStringViolations(root, files) {
+  const patterns = [
+    ["owner disk", /\/Volumes\/AIMATE_WORK/g],
+    ["former GitHub repository", /gilosbornhello\/osb?stack/g],
+  ];
+  const inScope = file => {
+    const [parent, , source, ...parts] = file.split("/");
+    return parent === "packages" && source === "src"
+      && !parts.some(part => ["__fixtures__", "fixtures", "test-utils"].includes(part))
+      && !/\.(?:test|testkit)\.ts$/.test(file)
+      && !/^test-utils\.[cm]?[jt]sx?$/.test(basename(file));
+  };
+  return textFindings(root, files, patterns, inScope)
+    .map(({ file, line, category }) => `${file}:${line}: remove ${category} reference from shipped source`);
+}
 export function secretFindings(root, files) {
   return textFindings(root, files, secretPatterns);
 }
@@ -657,6 +672,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     ...vitestConfigViolations(repoRoot),
     ...gitWriteViolations(repoRoot, JSON.parse(readFileSync(join(repoRoot, "scripts/deterministic-git-allowlist.json"), "utf8"))),
     ...secretViolations(repoRoot, JSON.parse(readFileSync(join(repoRoot, "scripts/deterministic-secret-allowlist.json"), "utf8"))),
+    ...ownerStringViolations(repoRoot),
     ...machinePathViolations(repoRoot, JSON.parse(readFileSync(join(repoRoot, "scripts/deterministic-machine-path-allowlist.json"), "utf8"))),
     ...coreNetworkViolations(repoRoot, JSON.parse(readFileSync(join(repoRoot, "scripts/deterministic-core-network-allowlist.json"), "utf8"))),
     ...coreProductViolations(repoRoot, JSON.parse(readFileSync(join(repoRoot, "scripts/deterministic-core-product-allowlist.json"), "utf8"))),
