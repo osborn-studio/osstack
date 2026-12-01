@@ -46,12 +46,12 @@ describe("steward CLI", () => {
 
   it("prints a JSON branch steward report without GitHub writes", async () => {
     github.scanBranchStewardCandidates.mockResolvedValue({
-      repo: "gilosbornhello/osstack",
+      repo: "osborn-studio/osstack",
       base: "main",
       generatedAt: "2026-06-20T00:00:00.000Z",
       candidates: [
         {
-          repo: "gilosbornhello/osstack",
+          repo: "osborn-studio/osstack",
           base: "main",
           head: "codex/task-5",
           remote: "origin",
@@ -70,7 +70,7 @@ describe("steward CLI", () => {
       ],
       prIntents: [
         {
-          repo: "gilosbornhello/osstack",
+          repo: "osborn-studio/osstack",
           base: "main",
           head: "codex/task-5",
           title: "Branch Steward: codex/task-5",
@@ -85,13 +85,13 @@ describe("steward CLI", () => {
       "steward",
       "scan",
       "--repo",
-      "gilosbornhello/osstack",
+      "osborn-studio/osstack",
       "--json",
     ]);
 
     expect(exitCode).toBe(0);
     expect(JSON.parse(logs.join("\n"))).toMatchObject({
-      repo: "gilosbornhello/osstack",
+      repo: "osborn-studio/osstack",
       base: "main",
       candidates: [{ head: "codex/task-5", action: "create_pr" }],
       prIntents: [{ head: "codex/task-5" }],
@@ -99,7 +99,7 @@ describe("steward CLI", () => {
     expect(github.scanBranchStewardCandidates).toHaveBeenCalledTimes(1);
     expect(github.scanBranchStewardCandidates).toHaveBeenCalledWith(
       expect.objectContaining({
-        repo: "gilosbornhello/osstack",
+        repo: "osborn-studio/osstack",
         base: "main",
         remote: "origin",
       }),

@@ -42,7 +42,7 @@ try {
     "--tag",
     `v${build.version}`,
     "--repo",
-    "gilosbornhello/osstack",
+    "osborn-studio/osstack",
     "--dry-run",
     "--json",
   ], { cwd: root, capture: true }).stdout);
@@ -53,7 +53,7 @@ try {
     "--tag",
     `v${build.version}-adhoc-publish-smoke`,
     "--repo",
-    "gilosbornhello/osstack",
+    "osborn-studio/osstack",
     "--allow-ad-hoc",
     "--dry-run",
     "--json",
@@ -108,7 +108,7 @@ try {
     "--tag",
     `v${build.version}-adhoc-publish-smoke`,
     "--repo",
-    "gilosbornhello/osstack",
+    "osborn-studio/osstack",
     "--allow-ad-hoc",
     "--json",
   ], {
