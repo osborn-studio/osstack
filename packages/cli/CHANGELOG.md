@@ -1,5 +1,17 @@
 # @osstack/cli
 
+## 0.24.1
+
+### Patch Changes
+
+- 569afa8: Move CI repository policies into validated JSON files with no behaviour change.
+- 4d241a0: Centralize contained-mission GitHub identities and rename the derived primary reviewer field with no behaviour change for the registered repositories.
+- 7d02b63: Show the daemon setup command when an npm-installed CLI lacks a role file for the default home. Show the reinstall command when a prior installation is detected.
+- ee78e35: Point release commands and generated project instructions at the organization repository. Require an explicit command for enabled skill publishing and record a missing command in publish evidence.
+- Updated dependencies [ee78e35]
+  - @osstack/skills@0.24.1
+  - @osstack/loop@0.24.1
+
 ## 0.24.0
 
 ### Minor Changes
