@@ -41,9 +41,9 @@ describe('merger isolation: import graph', () => {
   it('the service-side modules stay inside a known set: the shadow merger never reaches the bridge kit or the App token code', () => {
     expect(importClosure('contained-mission-merger-shadow.ts').files).toEqual([
       'contained-mission-bridge-reader.ts', 'contained-mission-bridge-registry.ts', 'contained-mission-bridge-shadow.ts', 'contained-mission-marker.ts',
-      'contained-mission-merger-config.ts', 'contained-mission-merger-reader.ts', 'contained-mission-merger-shadow.ts', 'contained-mission-publication.ts',
+      'contained-mission-merger-config.ts', 'contained-mission-merger-reader.ts', 'contained-mission-merger-shadow.ts', 'contained-mission-org.ts', 'contained-mission-publication.ts',
     ]);
-    expect(importClosure('contained-mission-merger-report.ts').files).toEqual(['contained-mission-ci-policy.ts', 'contained-mission-merger-report.ts']);
+    expect(importClosure('contained-mission-merger-report.ts').files).toEqual(['contained-mission-ci-policy.ts', 'contained-mission-merger-report.ts', 'contained-mission-org.ts']);
   });
 
   it('the checker itself detects a forbidden edge (bridge.ts reaches the credential module)', () => {

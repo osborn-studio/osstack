@@ -5,6 +5,7 @@ import { defaultGhExec, ghGraphqlTransport, type GhExec, type GraphqlTransport }
 import type { RestGet } from './contained-mission-merger-reader.js';
 import { createInstallationTokenSource } from './contained-mission-github-app.js';
 import { SANDBOX_MERGER_POLICY, type CiMergerPolicy, type SandboxAppEPorts, type SandboxMergeBinding } from './contained-mission-sandbox-app-e.js';
+import { CONTAINED_MISSION_ORG } from './contained-mission-org.js';
 
 function fail(): never { throw Error('SANDBOX_APP_E_EVIDENCE_UNAVAILABLE'); }
 const sha = z.string().regex(/^[a-f0-9]{40}$/u);
@@ -114,7 +115,7 @@ async function requireRules(s: CiMergerPolicy, branch: string, get: (path: strin
     const publisher = w.bypass_actors[0];
     if (w.id !== writers || w.name !== 'mission-writers' || h.id !== history || h.name !== 'mission-history'
       || !exactScope(w) || !exactScope(h) || !exactRules(w, ['creation', 'update']) || !exactRules(h, ['deletion', 'non_fast_forward'])
-      || w.bypass_actors.length !== 1 || publisher?.actor_id !== 5620012 || publisher.actor_type !== 'Integration'
+      || w.bypass_actors.length !== 1 || publisher?.actor_id !== CONTAINED_MISSION_ORG.publisherAppId || publisher.actor_type !== 'Integration'
       || publisher.bypass_mode !== 'always' || h.bypass_actors.length !== 0) fail();
     const branchRules = z.array(rule.extend({ ruleset_id: id })).length(4)
       .parse(await get(`${root}/rules/branches/${encodeURIComponent(branch)}?per_page=100&page=1`));

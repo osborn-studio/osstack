@@ -16,6 +16,7 @@ import { appTransportConfig, gatedBridgeExec, gatedHostRunner, remoteBranchOf, r
 import { GITHUB_CI_SANDBOX, parseContainedMissionSpec, type ContainedMissionPorts } from './contained-mission-runner.js';
 import { SANDBOX_CI_POLICY, type GithubCiPolicy } from './contained-mission-ci-policy.js';
 import type { BridgeKit, BridgeOptions, DeliveryEvidenceFacts } from './contained-mission-bridge.js';
+import { CONTAINED_MISSION_ORG } from './contained-mission-org.js';
 
 export interface ContainedMissionPortsOptions {
   store: ContainedMissionStore; now?: () => number;
@@ -214,7 +215,7 @@ export function createContainedMissionPorts(options: ContainedMissionPortsOption
   const ciScope = pilot?.scopeId ?? options.githubCiSandboxScope;
   const policy = pilot?.policy ?? SANDBOX_CI_POLICY;
   if (ciScope !== undefined && (!/^[0-9a-f]{64}$/.test(ciScope)
-    || options.bridge?.config.repository !== policy.repository || options.bridge.config.publisher.app_id !== 5620012
+    || options.bridge?.config.repository !== policy.repository || options.bridge.config.publisher.app_id !== CONTAINED_MISSION_ORG.publisherAppId
     || (!pilot && options.bridge.disabled === true))) throw Error('CONTAINED_GITHUB_CI_CONFIG');
   if (!verification && ciScope === undefined) throw Error('CONTAINED_VERIFICATION_NOT_CONFIGURED');
   const assertGithubCiScope: NonNullable<ContainedMissionPorts['assertGithubCiScope']> = (scopeId, spec, mission) => {

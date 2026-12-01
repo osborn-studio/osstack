@@ -1,11 +1,14 @@
 import type { MergeVerdict } from '@osstack/core';
 import { z } from 'zod';
 import { GITHUB_CI_SANDBOX, GITHUB_CI_SANDBOX_ID, PRODUCTION_CI_REPOSITORIES, SANDBOX_CI_POLICY, type GithubCiPolicy } from './contained-mission-ci-policy.js';
+import { CONTAINED_MISSION_ORG } from './contained-mission-org.js';
 
 // Pure merge gates. The service chooses the authorized repository policy and supplies the ports.
 export const APP_E_SANDBOX = Object.freeze({
   repository: GITHUB_CI_SANDBOX, repositoryId: GITHUB_CI_SANDBOX_ID,
-  appId: 5620091, installationId: 178742757, actorId: 352681958, publisherId: 352680398, watcherId: 243772068,
+  appId: CONTAINED_MISSION_ORG.mergerAppId, installationId: 178742757,
+  actorId: CONTAINED_MISSION_ORG.mergerActorId, publisherId: CONTAINED_MISSION_ORG.publisherActorId,
+  watcherId: CONTAINED_MISSION_ORG.watcherActorId,
 });
 export type CiMergerPolicy = {
   repository: GithubCiPolicy['repository']; repositoryId: number;
