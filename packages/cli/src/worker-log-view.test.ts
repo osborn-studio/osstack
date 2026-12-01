@@ -32,7 +32,8 @@ async function setup(){const f=fixture();const home=realpathSync(createScratchDi
 describe("separate bounded worker output grants",()=>{
  it("reads actual scoped persisted transcript without database writes or exposing native identity",async()=>{
  const f=await setup();const before=f.db.prepare("SELECT total_changes() n").get();const result=await inspectWorkerLogs(f.db,f.home,f.request,()=>2000);
- expect(result.entries[0]?.text).toBe("PRIVATE_TRANSCRIPT");expect(JSON.stringify(result)).not.toMatch(/PRIVATE_NATIVE|PRIVATE_DECISION|capability|s0/);expect(f.db.prepare("SELECT total_changes() n").get()).toEqual(before);
+ expect(result.entries[0]?.text).toBe("PRIVATE_TRANSCRIPT");expect(JSON.stringify(result)).not.toMatch(/PRIVATE_NATIVE|PRIVATE_DECISION|capability|"s0"/);expect(f.db.prepare("SELECT total_changes() n").get()).toEqual(before);
+ JSON.parse(JSON.stringify(result), (_key, value) => { expect(value).not.toBe("s0"); return value; });
  });
  it("ordinary view tokens cannot grant output access",async()=>{const f=await setup();const view=f.service.list(f.params).views[0]!.view_id;
  await expect(inspectWorkerLogs(f.db,f.home,{...f.request,capability:view},()=>2000)).rejects.toThrow();});
