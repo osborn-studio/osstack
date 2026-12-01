@@ -178,6 +178,33 @@ stdout in a subprocess can instead return `EOTP`, even after a successful login.
 The website's temporary skip window still requires completing the CLI web-auth
 handshake. Never print or persist the returned OTP as an operational workaround.
 
+### Trusted Publisher validation and expiry
+
+npm shows a status for each package's Trusted Publisher entry on
+`https://www.npmjs.com/package/<package>/access`. A new entry starts as
+*Pending validation* and must be used by one Trusted Publishing publish before
+the date npm prints, about two days after the entry was created. An entry not
+used in time turns *Expired*, and npm rejects the next OIDC publish for that
+package with `E404`. An expired entry cannot be edited: delete it and add a new
+one (GitHub Actions, `osborn-studio` / `osstack` / `release.yml`, no
+environment, *Allow npm publish* checked because `pnpm release` runs
+`npm publish` directly, *Allow npm dist-tag* unchecked).
+
+Release 0.24.0 stopped this way at `@osstack/graph` on 2026-11-27, after
+`core`, `protocol`, `github` and `autonomy` had published. The publish script
+stops at the first failure, so the packages after `graph` were never tried;
+their entries were still *Valid*. The `graph` entry was recreated on 2026-12-01
+and validated by the 0.24.1 publish. `graph` 0.23.0 had gone out through the
+manual fallback below, which may be why its entry was never validated.
+
+`pnpm configure:npm-trust` reads the repository and workflow of each mapping
+but not its status, so it reports an expired mapping as configured. When a
+package returns `404` on every attempt, check its status on the access page
+before using the manual fallback, and after recreating an entry make sure a
+release publishes before its validation date. Every change on the access page
+needs the npm owner's security key, and npm sometimes drops a change that the
+key prompt interrupted; reload the page and check that the change is there.
+
 ## Manual fallback publish
 
 Use this section when the Release workflow's Trusted Publishing step fails for
@@ -191,7 +218,10 @@ retries a transient `E404`, `404 Not Found - PUT`, `E429`, `ETIMEDOUT`,
 `ECONNRESET`, or `E5xx` error after 15 seconds, 30 seconds, 60 seconds, and
 90 seconds. Use this fallback when those retries are exhausted, or when the
 same package returns `404` on every attempt. Release 0.23.0 did that for
-`@osstack/graph`.
+`@osstack/graph`. First check the package's Trusted Publisher status
+([Trusted Publisher validation and expiry](#trusted-publisher-validation-and-expiry)):
+an expired entry is fixed by recreating it and rerunning the release, not by a
+manual publish.
 
 This fallback publishes from an interactive npm login. A version published this
 way has no provenance attestation. npm attaches provenance only for a Trusted

@@ -78,9 +78,10 @@
 
 ## 6. 负责人要做的事
 
-1. **完成 0.24.0 发布。** 18 个包只发出 `core`、`protocol`、`github`、`autonomy`。在 npmjs.com 给 `@osstack/graph` 以及 `cli`、`agents`、`config`、`hermes-adapter`、`loop`、`plugins`、`skill-registry`、`skills` 设置 Trusted Publisher：GitHub Actions，`osborn-studio` / `osstack` / `release.yml`。之后重跑 Release 的失败任务。同事装到的版本取决于这一步。
-2. **D7：** 是否给 npm 的 `@osstack` 加第二个维护人，加谁。
-3. **T5 的决定**（设计写好后）。
+1. ~~**完成 0.24.0 发布。**~~ 已完成（2026-12-01）。原因不是九个包都没配，而是 `@osstack/graph` 的 Trusted Publisher 已过期；发布脚本在第一个失败处停下，后面的包没有尝试，它们的配置一直有效。负责人在 npmjs.com 删除并重建了 `graph` 的配置，随后合并 0.24.1 的 Version Packages PR #595 发布（过程见 `RELEASING.md`“Trusted Publisher validation and expiry”）。
+2. **D7：** 负责人 2026-12-01 选定 `gilberthello` 为第二个 npm 维护人。对方还没有 npm 账号：注册并开启 2FA 后告知用户名，由负责人把对方邀请进 npm 组织 `osstack` 的 `developers` 团队（需要负责人的安全密钥）。
+3. ~~**T5 的决定。**~~ 设计 §6 的决定已按推荐执行；只剩 D-T5-4（第一个同事仓库和它的维护人），在 B1 之后由负责人决定。
+4. **B0、B1（设计 §4）。** 服务主机升级到 0.24.1（负责人批准）→ 沙箱 M-E5 演练 A、B → `osborn-studio/osstack` 生产试点放行（App A、App E 装到主仓库，规则集和放行单按 `docs/runbooks/bridge-ci-production-pilot.md`）。
 
 ## 7. 不做
 
@@ -92,7 +93,13 @@
 
 | 节点 | 状态 | 依据 |
 |---|---|---|
-| T1 | 进行中 | Codex 已改完，门禁复跑中 |
-| T2 | PR #589 | 待 T1 合并后合并 |
-| T3 | 未开始 | |
-| T5 | PR #588 | 设计 |
+| T1 | 已合并 | #590 |
+| T2 | 已合并 | #589 |
+| T3 | 已合并 | #591 |
+| T5 | 已合并 | #588，`docs/design/2026-11-30-team-org-self-loop.md` |
+| T6 | 已合并 | #592 |
+| T7 | 已合并 | #594 |
+| T8 | 已合并 | #593，`docs/runbooks/team-repository-onboarding.md` |
+| 发布 | 0.24.1 已发布 | #595；含 T1、T3、T6、T7。同事从这一版起装到这些改动 |
+| D7 | 等对方注册 npm | 见 §6 第 2 条 |
+| B0、B1 | 未开始 | 见 §6 第 4 条 |
