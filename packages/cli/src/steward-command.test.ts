@@ -9,7 +9,7 @@ describe("steward command module", () => {
     const stdout = vi.fn<(line: string) => void>();
     const scanCandidates = vi.fn<NonNullable<StewardCommandDeps["scanCandidates"]>>(
       async () => ({
-        repo: "gilosbornhello/osstack",
+        repo: "osborn-studio/osstack",
         base: "main",
         generatedAt: "2026-08-03T00:00:00.000Z",
         candidates: [],
@@ -19,7 +19,7 @@ describe("steward command module", () => {
 
     expect(await handleStewardCommand([
       "scan",
-      "--repo", "gilosbornhello/osstack",
+      "--repo", "osborn-studio/osstack",
       "--workspace", "/repo",
       "--json",
     ], {
@@ -30,7 +30,7 @@ describe("steward command module", () => {
     })).toBe(0);
 
     expect(scanCandidates).toHaveBeenCalledWith(expect.objectContaining({
-      repo: "gilosbornhello/osstack",
+      repo: "osborn-studio/osstack",
       base: "main",
       remote: "origin",
       branchPrefixAllowlist: ["feat/", "feature/", "codex/"],
@@ -38,7 +38,7 @@ describe("steward command module", () => {
       autoMergeThreshold: 90,
     }), undefined, { cwd: "/repo" });
     expect(JSON.parse(String(stdout.mock.calls[0]?.[0]))).toMatchObject({
-      repo: "gilosbornhello/osstack",
+      repo: "osborn-studio/osstack",
       candidates: [],
     });
   });

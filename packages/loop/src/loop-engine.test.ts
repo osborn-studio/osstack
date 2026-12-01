@@ -926,7 +926,7 @@ describe("LoopEngine", () => {
       workspacePath: workspace,
       sources: ["task_queue"],
       executeCommand: "node -e \"require('fs').writeFileSync('loop-output.txt', 'ok')\"",
-      publish: PublishConfig.parse({ enabled: true }),
+      publish: PublishConfig.parse({ enabled: true, command: "osstack_publish.mjs" }),
       publishDeps,
     }).runOnce();
 
@@ -983,7 +983,7 @@ describe("LoopEngine", () => {
       workspacePath: workspace,
       sources: ["task_queue"],
       executeCommand: "node -e \"require('fs').writeFileSync('loop-output.txt', 'ok')\"",
-      publish: PublishConfig.parse({ enabled: true }),
+      publish: PublishConfig.parse({ enabled: true, command: "osstack_publish.mjs" }),
       publishDeps,
     }).runOnce();
 
@@ -1037,7 +1037,7 @@ describe("LoopEngine", () => {
       workspacePath: workspace,
       sources: ["task_queue"],
       executeCommand: "node -e \"require('fs').writeFileSync('loop-output.txt', 'ok')\"",
-      publish: PublishConfig.parse({ enabled: true }),
+      publish: PublishConfig.parse({ enabled: true, command: "osstack_publish.mjs" }),
       publishDeps,
     }).runOnce();
 
@@ -1054,7 +1054,7 @@ describe("LoopEngine", () => {
     expect(result.state.decisions?.some((line) => line.includes("/Volumes/"))).toBe(false);
   });
 
-  it("never calls runPublish when publish.enabled is false", async () => {
+  it.each([false, true])("records a missing publish command only when publishing is enabled (enabled=%s)", async (enabled) => {
     const workspace = mkdtempSync(join(tmpdir(), "osstack-loop-engine-publish-disabled-"));
     await mkdir(join(workspace, "tasks"));
     await writeFile(join(workspace, "tasks", "task.json"), JSON.stringify({
@@ -1073,12 +1073,20 @@ describe("LoopEngine", () => {
       workspacePath: workspace,
       sources: ["task_queue"],
       executeCommand: "node -e \"require('fs').writeFileSync('loop-output.txt', 'ok')\"",
-      publish: PublishConfig.parse({ enabled: false }),
+      publish: PublishConfig.parse(enabled ? { enabled } : { command: "osstack_publish.mjs" }),
       publishDeps,
     }).runOnce();
 
     expect(runCommand).not.toHaveBeenCalled();
     expect(result.state.completed_tasks[0]).toMatchObject({ outcome: "success" });
+    const failure = result.events.find((event) => event.type === "loop.skill.publish_blocked");
+    if (enabled) {
+      const evidence = { status: "error", reasons: ["publish_command_not_configured"] };
+      expect(failure?.payload).toMatchObject(evidence);
+      expect(result.state.completed_tasks[0]?.published_asset).toMatchObject(evidence);
+    } else {
+      expect(failure).toBeUndefined();
+    }
   });
 
   it("never calls runPublish for a non-skill task even when publish is enabled", async () => {
@@ -1091,7 +1099,7 @@ describe("LoopEngine", () => {
       workspacePath: workspace,
       sources: ["task_queue"],
       executeCommand: "node -e \"require('fs').writeFileSync('loop-output.txt', 'ok')\"",
-      publish: PublishConfig.parse({ enabled: true }),
+      publish: PublishConfig.parse({ enabled: true, command: "osstack_publish.mjs" }),
       publishDeps,
     }).runOnce();
 
@@ -1119,7 +1127,7 @@ describe("LoopEngine", () => {
       sources: ["task_queue"],
       verifyCommands: ["node -e \"process.exit(1)\""],
       maxIterations: 1,
-      publish: PublishConfig.parse({ enabled: true }),
+      publish: PublishConfig.parse({ enabled: true, command: "osstack_publish.mjs" }),
       publishDeps,
     }).runOnce();
 

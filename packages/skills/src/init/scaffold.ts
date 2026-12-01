@@ -33,7 +33,7 @@ _(deadlines, dependencies, must-not-do)_
 const AGENTS_MD_TEMPLATE = `# Agents
 
 This project is managed by **osstack** (Hermes skill).
-See https://github.com/gilosbornhello/osbstack for the runtime.
+See https://github.com/osborn-studio/osstack for the runtime.
 
 ## How to use
 

@@ -30,11 +30,6 @@
     "reason": "Injected volume paths verify published identity rejection and blocked-reason redaction."
   },
   {
-    "file": "packages/loop/src/publisher.ts",
-    "count": 1,
-    "reason": "Existing default publish command points at the owner's Skill Hub checkout. Moving it to configuration changes publishing behaviour and needs an owner decision."
-  },
-  {
     "file": "scripts/README.md",
     "count": 1,
     "reason": "Install example for the owner's machine. Replace with a variable when the default publish command moves to configuration."

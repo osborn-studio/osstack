@@ -967,7 +967,7 @@ describe("product entry commands", () => {
     expect(result.external_blockers.join("\n")).not.toContain("Local npm scope access could not be verified");
     expect(result.external_blockers.join("\n")).toContain("EDGEONE_API_TOKEN");
     expect(result.next_actions.operator.join("\n")).not.toContain("NPM_TOKEN");
-    expect(result.next_actions.operator).toContain("gh secret set EDGEONE_API_TOKEN --repo gilosbornhello/osstack --body \"$EDGEONE_API_TOKEN\"");
+    expect(result.next_actions.operator).toContain("gh secret set EDGEONE_API_TOKEN --repo osborn-studio/osstack --body \"$EDGEONE_API_TOKEN\"");
     expect(result.next_actions.validation).toContain("pnpm smoke:release-plan");
     expect(result.next_actions.github_readonly).toContain("gh run list --branch changeset-release/main --limit 5");
     expect(result.next_actions.remote_workflow).toContain("gh workflow run \"Knowledge Cloud Deploy\" --ref main -f deploy=false");
@@ -1039,11 +1039,11 @@ describe("product entry commands", () => {
       OSSTACK_KNOWLEDGE_PUBLISHED_PACK_DIR: "/data/published-packs",
     });
     expect(result.kv_bindings).toContain("osstack_knowledge_kv");
-    expect(result.console_checklist.join("\n")).toContain("Create an EdgeOne Pages project connected to gilosbornhello/osstack.");
+    expect(result.console_checklist.join("\n")).toContain("Create an EdgeOne Pages project connected to osborn-studio/osstack.");
     expect(result.console_checklist.join("\n")).toContain("bind it to the Function variable osstack_knowledge_kv");
     expect(result.console_checklist.join("\n")).toContain("Create an EdgeOne API token for Makers project osstack-knowledge-cloud");
-    expect(result.github_commands).toContain("gh secret set EDGEONE_API_TOKEN --repo gilosbornhello/osstack --body \"$EDGEONE_API_TOKEN\"");
-    expect(result.github_commands).toContain("# Optional fallback: gh secret set EDGEONE_DEPLOY_HOOK_URL --repo gilosbornhello/osstack --body \"$EDGEONE_DEPLOY_HOOK_URL\"");
+    expect(result.github_commands).toContain("gh secret set EDGEONE_API_TOKEN --repo osborn-studio/osstack --body \"$EDGEONE_API_TOKEN\"");
+    expect(result.github_commands).toContain("# Optional fallback: gh secret set EDGEONE_DEPLOY_HOOK_URL --repo osborn-studio/osstack --body \"$EDGEONE_DEPLOY_HOOK_URL\"");
     expect(result.github_commands.join("\n")).not.toContain("gh workflow run");
     expect(result.workflow_commands).toContain(
       "gh workflow run \"Knowledge Cloud Deploy\" --ref main -f deploy=false",
@@ -1171,8 +1171,8 @@ describe("product entry commands", () => {
     expect(result.external_blockers.join("\n")).not.toContain("NPM_TOKEN");
     expect(result.external_blockers.join("\n")).toContain("EDGEONE_API_TOKEN");
     expect(result.external_blockers.join("\n")).not.toContain("Apple notarization");
-    expect(result.next_actions.operator).toContain("gh secret set EDGEONE_API_TOKEN --repo gilosbornhello/osstack --body \"$EDGEONE_API_TOKEN\"");
-    expect(result.next_actions.operator).toContain("# Optional fallback: gh secret set EDGEONE_DEPLOY_HOOK_URL --repo gilosbornhello/osstack --body \"$EDGEONE_DEPLOY_HOOK_URL\"");
+    expect(result.next_actions.operator).toContain("gh secret set EDGEONE_API_TOKEN --repo osborn-studio/osstack --body \"$EDGEONE_API_TOKEN\"");
+    expect(result.next_actions.operator).toContain("# Optional fallback: gh secret set EDGEONE_DEPLOY_HOOK_URL --repo osborn-studio/osstack --body \"$EDGEONE_DEPLOY_HOOK_URL\"");
     expect(result.files.release_status).toBe(join(outputDir, "release-status.md"));
     expect(result.files.release_plan).toBe(join(outputDir, "release-plan.md"));
     expect(result.files.npm_setup).toBe(join(outputDir, "npm-publish-setup.md"));
@@ -1200,13 +1200,13 @@ describe("product entry commands", () => {
     expect(nextActions).toContain("set -euo pipefail");
     expect(nextActions).toContain("This script prints the operator checklist only.");
     expect(nextActions).toContain("Remote workflow commands consume GitHub Actions minutes.");
-    expect(nextActions).toContain("gh run cancel <run-id> --repo gilosbornhello/osstack");
+    expect(nextActions).toContain("gh run cancel <run-id> --repo osborn-studio/osstack");
     expect(nextActions).toContain("## Local Validation Commands");
     expect(nextActions).toContain("## GitHub Read-Only Commands");
     expect(nextActions).toContain("## Remote Workflow Commands");
     expect(nextActions).not.toContain("NPM_TOKEN");
-    expect(nextActions).toContain("gh secret set EDGEONE_API_TOKEN --repo gilosbornhello/osstack --body \"$EDGEONE_API_TOKEN\"");
-    expect(nextActions).toContain("# Optional fallback: gh secret set EDGEONE_DEPLOY_HOOK_URL --repo gilosbornhello/osstack --body \"$EDGEONE_DEPLOY_HOOK_URL\"");
+    expect(nextActions).toContain("gh secret set EDGEONE_API_TOKEN --repo osborn-studio/osstack --body \"$EDGEONE_API_TOKEN\"");
+    expect(nextActions).toContain("# Optional fallback: gh secret set EDGEONE_DEPLOY_HOOK_URL --repo osborn-studio/osstack --body \"$EDGEONE_DEPLOY_HOOK_URL\"");
     expect(nextActions).toContain("pnpm smoke:npm-preflight");
     expect(nextActions).toContain("pnpm smoke:npm-bootstrap");
     expect(nextActions).toContain("pnpm preflight:npm-bootstrap");
@@ -1771,9 +1771,9 @@ describe("product entry commands", () => {
     expect(result.validation_commands).toContain("gh workflow run \"Single Binary Release\" --ref main -f tag=v<version> -f dry_run=true -f notarize=false");
     expect(result.publish_commands).toContain("gh workflow run \"Single Binary Release\" --ref main -f tag=v<version> -f dry_run=false -f notarize=false");
     expect(result.deploy_commands).toEqual([]);
-    expect(result.post_release_validation_commands).toContain("gh release view v<version> --repo gilosbornhello/osstack");
+    expect(result.post_release_validation_commands).toContain("gh release view v<version> --repo osborn-studio/osstack");
     expect(result.post_release_validation_commands).toContain(
-      "gh release download v<version> --repo gilosbornhello/osstack --pattern 'osstack-*.tar.gz' --pattern 'osstack-*.archive.json' --pattern 'osstack-*.sbom.spdx.json' --pattern 'sha256sums.txt'",
+      "gh release download v<version> --repo osborn-studio/osstack --pattern 'osstack-*.tar.gz' --pattern 'osstack-*.archive.json' --pattern 'osstack-*.sbom.spdx.json' --pattern 'sha256sums.txt'",
     );
     expect(result.post_release_validation_commands).toContain("osstack release doctor --target single-binary --json");
     expect(result.post_release_validation_commands).toContain("test -s osstack-*.archive.json && test -s osstack-*.sbom.spdx.json");
@@ -1782,7 +1782,7 @@ describe("product entry commands", () => {
     const markdown = await readFile(output, "utf-8");
     expect(markdown).toContain("Target: `single-binary`");
     expect(markdown).toContain("gh workflow run \"Single Binary Release\" --ref main -f tag=v<version> -f dry_run=false -f notarize=false");
-    expect(markdown).toContain("gh release view v<version> --repo gilosbornhello/osstack");
+    expect(markdown).toContain("gh release view v<version> --repo osborn-studio/osstack");
   });
 
   it("rejects unknown release doctor targets", async () => {

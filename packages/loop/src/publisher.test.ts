@@ -89,7 +89,7 @@ describe("toPublishedAssetEvidence", () => {
 });
 
 function baseConfig(overrides: Partial<PublishConfig> = {}): PublishConfig {
-  return PublishConfig.parse(overrides);
+  return PublishConfig.parse({ command: "osstack_publish.mjs", ...overrides });
 }
 
 function baseTask(overrides: Partial<Task> = {}): Task {
@@ -156,6 +156,16 @@ describe("skillIdOf", () => {
 });
 
 describe("runPublish", () => {
+  it.each([undefined, "", "  "])("records a missing command (%s) without starting a process", async (command) => {
+    const runCommand = vi.fn();
+    const config = PublishConfig.parse({ enabled: true, command });
+
+    const result = await runPublish("signals.foo", config, instantDeps(runCommand));
+
+    expect(result).toMatchObject({ status: "error", reasons: ["publish_command_not_configured"] });
+    expect(runCommand).not.toHaveBeenCalled();
+  });
+
   it("P1: builds argv with gate, timeout, and no-push flag", async () => {
     const runCommand = vi.fn(async () => ({ stdout: publishedJson(), exitCode: 0 }));
     const cfg = baseConfig({ command: "/hub/osstack_publish.mjs", gate: "client", push: false, apiVerifyTimeoutMs: 1234 });

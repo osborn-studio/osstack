@@ -14,6 +14,7 @@ import {
   machinePathFindings,
   machinePathViolations,
   memoryBlockViolations,
+  ownerStringViolations,
   packageContractViolations,
   repoRoot,
   scratchViolations,
@@ -204,6 +205,40 @@ test("git writes cover ref, index, remote and worktree mutation commands with gl
   fixture({ "packages/demo/src/a.ts": commands.map(command => `spawn("git", ["-C", root, ${command.split(" ").map(value => JSON.stringify(value)).join(",")}]);`).join("\n") }, root => {
     assert.equal(gitWriteFindings(root).length, commands.length);
   });
+});
+
+test("owner strings report the location of each personal reference in shipped source", () => {
+  const files = {
+    "packages/demo/src/init/template.md": "Runtime\ngilosbornhello/osbstack",
+    "packages/demo/src/site.ts": "gilosbornhello/osstack\n/Volumes/AIMATE_WORK",
+  };
+  fixture(files, root => assert.deepEqual(ownerStringViolations(root, Object.keys(files)), [
+    "packages/demo/src/init/template.md:2: remove former GitHub repository reference from shipped source",
+    "packages/demo/src/site.ts:2: remove owner disk reference from shipped source",
+    "packages/demo/src/site.ts:1: remove former GitHub repository reference from shipped source",
+  ]));
+});
+
+test("owner strings skip private packages and report the same reference in public packages", () => {
+  const reference = "gilosbornhello/osstack";
+  const files = {
+    "packages/internal/package.json": JSON.stringify({ private: true }),
+    "packages/internal/src/site.ts": reference,
+    "packages/public/package.json": JSON.stringify({ private: false }),
+    "packages/public/src/site.ts": reference,
+  };
+  fixture(files, root => assert.deepEqual(ownerStringViolations(root, Object.keys(files)), [
+    "packages/public/src/site.ts:1: remove former GitHub repository reference from shipped source",
+  ]));
+});
+
+test("owner strings accept the organization repository and ignore test helpers and fixtures", () => {
+  const files = { "packages/demo/src/site.ts": "https://github.com/osborn-studio/osstack" };
+  for (const path of ["a.test.ts", "a.testkit.ts", "nested/__fixtures__/a.ts", "fixtures/a.md", "test-utils/a.ts", "test-utils.ts"]) {
+    files[`packages/demo/src/${path}`] = "gilosbornhello/osstack";
+  }
+  files["packages/demo/README.md"] = "gilosbornhello/osstack";
+  fixture(files, root => assert.deepEqual(ownerStringViolations(root, Object.keys(files)), []));
 });
 
 test("secrets scan every tracked text file; machine paths scan shipped content only", () => {

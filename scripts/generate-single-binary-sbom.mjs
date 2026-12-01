@@ -30,7 +30,7 @@ const sbom = {
   dataLicense: "CC0-1.0",
   SPDXID: "SPDXRef-DOCUMENT",
   name: `osstack-single-binary-${manifest.version}-${manifest.platform}-${manifest.arch}`,
-  documentNamespace: `https://github.com/gilosbornhello/osstack/sbom/${randomUUID()}`,
+  documentNamespace: `https://github.com/osborn-studio/osstack/sbom/${randomUUID()}`,
   creationInfo: {
     created: new Date().toISOString(),
     creators: ["Tool: osstack generate-single-binary-sbom"],
