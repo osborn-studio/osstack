@@ -1,5 +1,12 @@
 # @osstack/supervisor
 
+## 0.24.1
+
+### Patch Changes
+
+- Updated dependencies [ee78e35]
+  - @osstack/loop@0.24.1
+
 ## 0.24.0
 
 ### Patch Changes
