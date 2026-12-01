@@ -3,7 +3,7 @@ import { closeSync, constants, fstatSync, openSync, readFileSync, realpathSync, 
 import { dirname, isAbsolute, join } from 'node:path';
 import type { ContainedMission, ContainedMissionStore, DecisionRow, EngineeringPrincipal } from '@osstack/core';
 import { z } from 'zod';
-import { GITHUB_CI_PILOT_REPOSITORY, PRODUCTION_CI_REPOSITORIES, productionCiPath, productionCiPolicy, type GithubCiPolicy } from './contained-mission-ci-policy.js';
+import { GITHUB_CI_PILOT_REPOSITORY, productionCiPath, productionCiPolicy, type GithubCiPolicy } from './contained-mission-ci-policy.js';
 import { approveSandboxCiRepair, latestCiEvent, type RefreshCiPrincipal } from './contained-mission-github-ci-approval.js';
 import { parseContainedMissionSpec, type ContainedMissionSpec } from './contained-mission-runner.js';
 
@@ -11,7 +11,7 @@ const number = z.number().int().positive().safe();
 const sha256 = z.string().regex(/^[a-f0-9]{64}$/u);
 const paths = z.array(z.string().max(256)).min(1).max(24);
 const profile = z.object({
-  version: z.literal(1), repository: z.enum(PRODUCTION_CI_REPOSITORIES).optional(), scope_id: sha256, paths, publisher_installation_id: number,
+  version: z.literal(1), repository: z.string().refine(repo => productionCiPolicy(repo) !== undefined, 'CI_PILOT_NOT_AUTHORIZED').optional(), scope_id: sha256, paths, publisher_installation_id: number,
   merger_installation_id: number, merger_key_path: z.string().refine(isAbsolute),
   main_quality_ruleset_id: number, main_update_ruleset_id: number,
   mission_writers_ruleset_id: number, mission_history_ruleset_id: number,

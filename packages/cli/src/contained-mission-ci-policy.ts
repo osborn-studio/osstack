@@ -1,11 +1,7 @@
-export const GITHUB_CI_SANDBOX = 'osborn-studio/osstack-bridge-sandbox';
-export const GITHUB_CI_SANDBOX_ID = 1446327922;
-export const GITHUB_CI_PILOT_REPOSITORY = 'osborn-studio/osstack';
-export const GITHUB_CI_ALPHA_REPOSITORY = 'osborn-studio/osbornalpha';
-export const PRODUCTION_CI_REPOSITORIES = [GITHUB_CI_PILOT_REPOSITORY, GITHUB_CI_ALPHA_REPOSITORY] as const;
-type ProductionRepository = typeof PRODUCTION_CI_REPOSITORIES[number];
-const PUBLISHER_ACTOR = 352680398;
-const ACTIONS_APP = 15368;
+import { z } from 'zod';
+import sandbox from '#ci-repositories/osborn-studio__osstack-bridge-sandbox.json' with { type: 'json' };
+import pilot from '#ci-repositories/osborn-studio__osstack.json' with { type: 'json' };
+import alpha from '#ci-repositories/osborn-studio__osbornalpha.json' with { type: 'json' };
 
 export interface WorkflowBinding {
   readonly workflowId: number;
@@ -15,70 +11,99 @@ export interface WorkflowBinding {
 type JobPolicy = { name: string; matrix: Readonly<Record<string, string>>; runnerLabels: readonly string[]; failureStep: string;
   workflow?: WorkflowBinding };
 export interface GithubCiPolicy extends WorkflowBinding {
-  readonly repository: typeof GITHUB_CI_SANDBOX | ProductionRepository;
+  readonly repository: string;
   readonly repositoryId: number;
   readonly publisherActorId: number;
   readonly actionsAppId: number;
   readonly jobs: readonly JobPolicy[];
 }
 
-const fixture = (name: string, node?: string): JobPolicy => ({
-  name, matrix: node ? { node } : {}, runnerLabels: ['ubuntu-latest'], failureStep: 'Run test ! -e PROBE_FAIL',
-});
-export const SANDBOX_CI_POLICY: GithubCiPolicy = {
-  repository: GITHUB_CI_SANDBOX, repositoryId: GITHUB_CI_SANDBOX_ID, publisherActorId: PUBLISHER_ACTOR,
-  actionsAppId: ACTIONS_APP, workflowId: 407532337, workflowPath: '.github/workflows/ci.yml',
-  workflowBlob: '562d683c3e9ab500aea73f09278a00d4cc266db1',
-  jobs: [fixture('check'), ...['22', '24'].map(node => fixture(`graph-macos-fixtures (${node})`, node)),
-    ...['20.6.0', '22.23.1'].map(node => fixture(`graph-runtime-matrix (${node})`, node))],
-};
-const ubuntu = ['ubuntu-latest'];
-export const PRODUCTION_CI_POLICY: GithubCiPolicy = {
-  repository: GITHUB_CI_PILOT_REPOSITORY, repositoryId: 1255570742, publisherActorId: PUBLISHER_ACTOR,
-  actionsAppId: ACTIONS_APP, workflowId: 294875045, workflowPath: '.github/workflows/ci.yml',
-  workflowBlob: 'ce71337221241b66f6f7caacd859c60bc48311ed',
-  // Read macOS first. The Ubuntu check depends on both macOS cells. Its prerequisite
-  // failure is never repairable: only a failure in its own exact Test step is.
-  jobs: [
-    ...['22', '24'].map(node => ({ name: `graph-macos-fixtures (${node})`, matrix: { node },
-      runnerLabels: ['macos-15'], failureStep: 'Graph fixtures through macOS temporary-path alias' })),
-    { name: 'check', matrix: {}, runnerLabels: ubuntu, failureStep: 'Test' },
-    ...['20.6.0', '22.23.1'].map(node => ({ name: `graph-runtime-matrix (${node})`, matrix: { node },
-      runnerLabels: ubuntu, failureStep: 'Graph worker and durable SQLite runtime' })),
-    { name: 'bridge-offline-node-tests', matrix: {}, runnerLabels: ubuntu, failureStep: 'Bridge offline Node contracts' },
-    { name: 'verify-portable-cli', matrix: {}, runnerLabels: ubuntu, failureStep: 'Portable CLI verification' },
-  ],
-};
+const id = z.number().int().positive().safe();
+const segment = /^[a-zA-Z0-9_-]+$/u;
+const packageName = /^[a-z][a-z0-9-]*$/u;
+const stem = /^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*$/u;
+const workflow = z.object({
+  id, path: z.string().regex(/^\.github\/workflows\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.ya?ml$/u),
+  blob: z.string().regex(/^[0-9a-f]{40}$/u),
+}).strict();
 
-const alphaUbuntu = ['ubuntu-24.04'];
-export const ALPHA_CI_POLICY: GithubCiPolicy = {
-  repository: GITHUB_CI_ALPHA_REPOSITORY, repositoryId: 1240386792, publisherActorId: PUBLISHER_ACTOR,
-  actionsAppId: ACTIONS_APP, workflowId: 342738089, workflowPath: '.github/workflows/ci.yml',
-  workflowBlob: '9fe8fccdc25d4dd746f88f482d206502cc0ff8c0',
-  jobs: [
-    { name: 'test', matrix: {}, runnerLabels: alphaUbuntu, failureStep: 'Unit and real database tests (critical suites may not skip)' },
-    { name: 'provider-date-ingress', matrix: {}, runnerLabels: alphaUbuntu, failureStep: 'Strict provider date ingress regressions',
-      workflow: { workflowId: 410444879, workflowPath: '.github/workflows/industry-release-audit.yml',
-        workflowBlob: 'e1657f0d3616c71b80dc6a4eef89f23c8ccf379b' } },
-    { name: 'source-fixtures', matrix: {}, runnerLabels: alphaUbuntu, failureStep: 'Actual handler contracts',
-      workflow: { workflowId: 410445349, workflowPath: '.github/workflows/macro-source-integration.yml',
-        workflowBlob: '25568f1a0b238f48d2b5bf5283f975f5f56c3e06' } },
-  ],
-};
+// Prefix segments match literally. A whole "*" segment matches one package name.
+// After the prefix, allow zero or more ASCII segment directories and a dotted stem.
+// simple_leaf restricts the suffix to one undotted stem and its listed extension.
+const pathRule = z.object({
+  prefix: z.string().refine(prefix => prefix.split('/').every(part =>
+    part === '*' || /^\.?[a-zA-Z0-9_-]+$/u.test(part))),
+  extensions: z.array(z.string().regex(/^\.[a-zA-Z0-9]+$/u)).nonempty(),
+  simple_leaf: z.literal(true).optional(),
+}).strict();
+const job = z.object({
+  name: z.string().min(1), matrix: z.record(z.string()), runner_labels: z.array(z.string().min(1)).nonempty(),
+  failure_step: z.string().min(1), workflow: workflow.optional(),
+}).strict();
+const common = z.object({
+  repository: z.string().regex(/^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*$/u),
+  repository_id: id, publisher_actor_id: id, actions_app_id: id, workflow, jobs: z.array(job).nonempty(),
+}).strict();
+const entry = z.discriminatedUnion('kind', [
+  common.extend({ kind: z.literal('sandbox') }),
+  common.extend({ kind: z.literal('production'), paths: z.array(pathRule).nonempty() }),
+]);
 
-export function productionCiPolicy(repository: string): GithubCiPolicy | undefined {
-  if (repository === GITHUB_CI_PILOT_REPOSITORY) return PRODUCTION_CI_POLICY;
-  if (repository === GITHUB_CI_ALPHA_REPOSITORY) return ALPHA_CI_POLICY;
-  return undefined;
+export function parseCiRepository(filename: string, data: unknown) {
+  const result = entry.safeParse(data);
+  if (!result.success || filename !== result.data.repository.replace('/', '__') + '.json') {
+    throw Error('CI_REPOSITORY_INVALID');
+  }
+  return result.data;
 }
 
-/** Literal paths in the pilot are explicit per authorization. Keep automation away from
- * dependency, verification and runtime configuration. General patch policy also applies. */
-const PILOT_PATH = /^(?:packages\/[a-z][a-z0-9-]*\/src\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.tsx?|docs\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.md|\.changeset\/[a-zA-Z0-9_-]+\.md)$/u;
-const ALPHA_PILOT_PATH = /^(?:src\/(?:app|components|i18n|lib)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.tsx?|docs\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.md)$/u;
+function binding(value: z.infer<typeof workflow>): WorkflowBinding {
+  return { workflowId: value.id, workflowPath: value.path, workflowBlob: value.blob };
+}
+
+function register(filename: string, data: unknown) {
+  const value = parseCiRepository(filename, data);
+  const policy: GithubCiPolicy = {
+    repository: value.repository, repositoryId: value.repository_id, publisherActorId: value.publisher_actor_id,
+    actionsAppId: value.actions_app_id, ...binding(value.workflow),
+    // Read jobs in file order. The pilot checks macOS before the dependent Ubuntu job.
+    jobs: value.jobs.map(job => ({
+      name: job.name, matrix: job.matrix, runnerLabels: job.runner_labels, failureStep: job.failure_step,
+      ...(job.workflow && { workflow: binding(job.workflow) }),
+    })),
+  };
+  return { policy, paths: value.kind === 'production' ? value.paths : undefined };
+}
+
+const sandboxEntry = register('osborn-studio__osstack-bridge-sandbox.json', sandbox);
+const pilotEntry = register('osborn-studio__osstack.json', pilot);
+const alphaEntry = register('osborn-studio__osbornalpha.json', alpha);
+const entries = [sandboxEntry, pilotEntry, alphaEntry];
+
+export const SANDBOX_CI_POLICY = sandboxEntry.policy;
+export const PRODUCTION_CI_POLICY = pilotEntry.policy;
+export const ALPHA_CI_POLICY = alphaEntry.policy;
+export const GITHUB_CI_SANDBOX = SANDBOX_CI_POLICY.repository;
+export const GITHUB_CI_SANDBOX_ID = SANDBOX_CI_POLICY.repositoryId;
+export const GITHUB_CI_PILOT_REPOSITORY = PRODUCTION_CI_POLICY.repository;
+export const GITHUB_CI_ALPHA_REPOSITORY = ALPHA_CI_POLICY.repository;
+
+const production = new Map(entries.filter(entry => entry.paths).map(entry => [entry.policy.repository, entry]));
+export const PRODUCTION_CI_REPOSITORIES: readonly string[] = [...production.keys()];
+
+export function productionCiPolicy(repository: string): GithubCiPolicy | undefined {
+  return production.get(repository)?.policy;
+}
 
 export function productionCiPath(repository: string, path: string): boolean {
-  if (repository === GITHUB_CI_PILOT_REPOSITORY) return PILOT_PATH.test(path);
-  if (repository === GITHUB_CI_ALPHA_REPOSITORY) return ALPHA_PILOT_PATH.test(path);
-  return false;
+  const parts = path.split('/');
+  const file = parts.pop()!;
+  return production.get(repository)?.paths?.some(rule => {
+    const prefix = rule.prefix.split('/');
+    if (!prefix.every((part, i) => part === '*' ? packageName.test(parts[i] ?? '') : part === parts[i])) return false;
+    const directories = parts.slice(prefix.length);
+    if ((rule.simple_leaf && directories.length) || !directories.every(part => segment.test(part))) return false;
+    const filename = rule.simple_leaf ? segment : stem;
+    return rule.extensions.some(ext => file.endsWith(ext) && filename.test(file.slice(0, -ext.length)));
+  }) ?? false;
 }
