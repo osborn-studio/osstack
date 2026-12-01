@@ -5,7 +5,7 @@ import { promisify } from 'node:util';
 import { readFile, writeFile } from 'node:fs/promises';
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import { build } from 'esbuild';
 
 const execFile = promisify(execFileCallback);
 const source = new URL('../packages/cli/src/contained-mission-ci-policy.ts', import.meta.url);
@@ -26,9 +26,9 @@ export function parseArgs(argv) {
 }
 
 export async function loadPolicy(repo) {
-  const code = ts.transpileModule(await readFile(source, 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
-  const module = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
-  const policy = [module.SANDBOX_CI_POLICY, module.PRODUCTION_CI_POLICY, module.ALPHA_CI_POLICY].find(p => p.repository === repo);
+  const bundle = await build({ entryPoints: [fileURLToPath(source)], bundle: true, write: false, platform: 'node', format: 'esm' });
+  const module = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].contents).toString('base64')}`);
+  const policy = repo === module.GITHUB_CI_SANDBOX ? module.SANDBOX_CI_POLICY : module.productionCiPolicy(repo);
   if (!policy) throw Error('repository has no registered CI policy');
   return policy;
 }

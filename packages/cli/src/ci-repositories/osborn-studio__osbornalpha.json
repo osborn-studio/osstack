@@ -1,0 +1,84 @@
+{
+  "kind": "production",
+  "repository": "osborn-studio/osbornalpha",
+  "repository_id": 1240386792,
+  "publisher_actor_id": 352680398,
+  "actions_app_id": 15368,
+  "workflow": {
+    "id": 342738089,
+    "path": ".github/workflows/ci.yml",
+    "blob": "9fe8fccdc25d4dd746f88f482d206502cc0ff8c0"
+  },
+  "jobs": [
+    {
+      "name": "test",
+      "matrix": {},
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "failure_step": "Unit and real database tests (critical suites may not skip)"
+    },
+    {
+      "name": "provider-date-ingress",
+      "matrix": {},
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "failure_step": "Strict provider date ingress regressions",
+      "workflow": {
+        "id": 410444879,
+        "path": ".github/workflows/industry-release-audit.yml",
+        "blob": "e1657f0d3616c71b80dc6a4eef89f23c8ccf379b"
+      }
+    },
+    {
+      "name": "source-fixtures",
+      "matrix": {},
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "failure_step": "Actual handler contracts",
+      "workflow": {
+        "id": 410445349,
+        "path": ".github/workflows/macro-source-integration.yml",
+        "blob": "25568f1a0b238f48d2b5bf5283f975f5f56c3e06"
+      }
+    }
+  ],
+  "paths": [
+    {
+      "prefix": "src/app",
+      "extensions": [
+        ".ts",
+        ".tsx"
+      ]
+    },
+    {
+      "prefix": "src/components",
+      "extensions": [
+        ".ts",
+        ".tsx"
+      ]
+    },
+    {
+      "prefix": "src/i18n",
+      "extensions": [
+        ".ts",
+        ".tsx"
+      ]
+    },
+    {
+      "prefix": "src/lib",
+      "extensions": [
+        ".ts",
+        ".tsx"
+      ]
+    },
+    {
+      "prefix": "docs",
+      "extensions": [
+        ".md"
+      ]
+    }
+  ]
+}
