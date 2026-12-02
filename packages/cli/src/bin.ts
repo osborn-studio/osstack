@@ -381,6 +381,12 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     return handleRemoteHomeCommand(sub === "inspect" && args.length === 3 && args[2] === "--help" ? ["--help"] : args.slice(1));
   }
 
+  // Upgrade validates its arguments before discovering the deployed home.
+  if (cmd === "upgrade") {
+    const { handleUpgradeCommand } = await import("./upgrade.js");
+    return await handleUpgradeCommand(args.slice(1), rpc);
+  }
+
   // Talk to the daemon that is actually deployed. Without this, a plain shell
   // (no OSSTACK_HOME/OSSTACK_SOCKET exported) resolves ~/.osstack/daemon.sock
   // and every daemon-touching command reports "not running" against a healthy
@@ -729,11 +735,6 @@ See docs/V2_REFACTOR_PLAN.md for the full roadmap.
       console.log(renderUpdateCheckStatus(cache, VERSION));
     } catch { /* older daemon without update.status */ }
     return 0;
-  }
-
-  if (cmd === "upgrade") {
-    const { handleUpgradeCommand } = await import("./upgrade.js");
-    return await handleUpgradeCommand(args.slice(1), rpc);
   }
 
   if (cmd === "doctor") {
