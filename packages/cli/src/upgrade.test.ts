@@ -20,12 +20,17 @@ const mocks = vi.hoisted(() => ({
 // Real SQLite graph hold checks have their own integration suite. This legacy
 // updater harness uses literal "known-good" bytes as its snapshot fixture.
 vi.mock("./graph-upgrade-guard.js", () => ({ assertGraphUpgradeSafe: async () => {} }));
-vi.mock("node:child_process", () => ({ spawn: mocks.spawn }));
+vi.mock("node:child_process", async (original) => ({
+  ...await original<typeof import("node:child_process")>(), spawn: mocks.spawn,
+}));
+vi.mock("./deployed-home.js", async (original) => ({
+  ...await original<typeof import("./deployed-home.js")>(), applyDeployedEnvDefaults: vi.fn(),
+}));
 vi.mock("./update-check.js", () => ({
   fetchRegistryVersion: mocks.fetchRegistryVersion,
 }));
 
-import { handleUpgradeCommand } from "./upgrade.js";
+import { handleUpgradeCommand, UPGRADE_HELP } from "./upgrade.js";
 import { VERSION } from "./version.js";
 
 const versionParts = VERSION.split(".");
@@ -40,6 +45,7 @@ let globalRoot: string;
 let installedVersion: string;
 let servingVersion: string | null;
 let failNewHealth: boolean;
+let failNative: boolean;
 let backupPresentAtInstall: boolean;
 let commands: Array<{ command: string; args: string[] }>;
 let rpcMethods: string[];
@@ -52,6 +58,7 @@ beforeEach(() => {
   installedVersion = VERSION;
   servingVersion = VERSION;
   failNewHealth = false;
+  failNative = false;
   backupPresentAtInstall = false;
   commands = [];
   rpcMethods = [];
@@ -98,7 +105,11 @@ beforeEach(() => {
 
       queueMicrotask(() => {
         let exitCode = 0;
-        if (command === "launchctl") {
+        if (argv.some(arg => arg.includes("better-sqlite3") && arg.includes(":memory:"))) {
+          exitCode = failNative ? 1 : 0;
+        } else if (argv.some(arg => arg.includes("CURRENT_SCHEMA_VERSION"))) {
+          child.stdout.emit("data", "987");
+        } else if (command === "launchctl") {
           exitCode = 1;
         } else if (command === "npm" && argv[0] === "root") {
           child.stdout.emit("data", `${globalRoot}\n`);
@@ -115,7 +126,7 @@ beforeEach(() => {
               && readdirSync(backupDir).some((name) => name.endsWith(".db"));
           }
         }
-        child.emit("exit", exitCode);
+        child.emit("close", exitCode);
       });
       return child as never;
     },
@@ -166,6 +177,9 @@ describe("safe self-upgrade", () => {
     expect(installIndex).toBeGreaterThan(-1);
     expect(installedVersion).toBe(TARGET_VERSION);
     expect(servingVersion).toBe(TARGET_VERSION);
+    expect(JSON.parse(readFileSync(join(globalRoot, "@osstack/cli/dist/control-plane.json"), "utf8")).schema)
+      .toEqual({ min: 987, max: 987 });
+    expect(commands.some(({ command, args }) => command === process.execPath && args.some(arg => arg.includes(":memory:")))).toBe(true);
   });
 
   it("restores the previous binary and database after failed health", async () => {
@@ -178,7 +192,10 @@ describe("safe self-upgrade", () => {
 
     const installs = commands
       .filter(({ command, args }) => command === "npm" && args[0] === "install")
-      .map(({ args }) => args.at(-1));
+      .map(({ args }) => {
+        expect(args).toContain("--allow-scripts=better-sqlite3,protobufjs");
+        return args.at(-1);
+      });
     expect(installs).toEqual([
       `@osstack/cli@${TARGET_VERSION}`,
       `@osstack/cli@${VERSION}`,
@@ -200,4 +217,51 @@ it('does not shut down or replace the installation when graph drain is incomplet
   await expect(handleUpgradeCommand([], withGraphHold)).resolves.toBe(1);
   expect(rpcMethods).not.toContain('daemon.shutdown');
   expect(commands.some(c => c.command === 'npm' && c.args.includes('install'))).toBe(false);
+});
+
+it.each([["--help"], ["-h"], ["--dry-run", "--help"], ["--channel", "latest", "-h"]])(
+  "prints help before deployment access (%s)", async (...args) => {
+    const output = vi.spyOn(console, "log").mockImplementation(() => {});
+    const files = readdirSync(tmp, { recursive: true });
+    await expect(handleUpgradeCommand(args, rpc)).resolves.toBe(0);
+    expect(output).toHaveBeenCalledWith(UPGRADE_HELP);
+    expect(commands).toEqual([]);
+    expect(rpcMethods).toEqual([]);
+    expect(mocks.fetchRegistryVersion).not.toHaveBeenCalled();
+    expect(readdirSync(tmp, { recursive: true })).toEqual(files);
+  },
+);
+
+it.each([["--bad"], ["positional"], ["--auto", "--auto"], ["--dry-run", "--dry-run"],
+  ["--channel", "latest", "--channel", "beta"], ["--channel"], ["--channel", "Bad"]])(
+  "rejects invalid arguments (%s)", async (...args) => {
+    const output = vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(handleUpgradeCommand(args, rpc)).resolves.toBe(2);
+    expect(output).toHaveBeenCalledWith(expect.stringContaining(UPGRADE_HELP));
+    expect(commands).toEqual([]);
+    expect(rpcMethods).toEqual([]);
+    expect(mocks.fetchRegistryVersion).not.toHaveBeenCalled();
+  },
+);
+
+
+it("dispatches upgrade help before the CLI reads the deployed environment", async () => {
+  const { main } = await import("./bin.js");
+  const { applyDeployedEnvDefaults } = await import("./deployed-home.js");
+  expect(await main(["upgrade", "--help"])).toBe(0);
+  expect(applyDeployedEnvDefaults).not.toHaveBeenCalled();
+  expect(mocks.spawn).not.toHaveBeenCalled();
+});
+
+it("uses the plist Node for native verification and restores on failure", async () => {
+  const agents = process.env["OSSTACK_LAUNCH_AGENTS_DIR"]!;
+  mkdirSync(agents);
+  const node = join(tmp, "bin/node");
+  writeFileSync(join(agents, "ai.osstack.daemon.plist"),
+    `<key>ProgramArguments</key><array><string>${node}</string><string>${globalRoot}/@osstack/cli/dist/bin.js</string></array>`);
+  failNative = true;
+  expect(await handleUpgradeCommand([], rpc)).toBe(1);
+  expect(commands.some(({ command, args }) => command === node && args.some(arg => arg.includes(":memory:")))).toBe(true);
+  expect(installedVersion).toBe(VERSION);
+  expect(servingVersion).toBe(VERSION);
 });
