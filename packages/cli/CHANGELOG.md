@@ -1,5 +1,11 @@
 # @osstack/cli
 
+## 0.24.2
+
+### Patch Changes
+
+- 0108f12: Upgrade release-pinned launchd daemons with native SQLite verification and automatic rollback. Upgrade help and invalid arguments now exit before the deployment is touched.
+
 ## 0.24.1
 
 ### Patch Changes
