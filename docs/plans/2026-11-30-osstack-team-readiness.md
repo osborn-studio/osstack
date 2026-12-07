@@ -89,6 +89,15 @@
    - B1 主机准备（2026-12-07）：试点用独立的 home 和 launchd 任务 `ai.osstack.pilot-osstack`（0.24.2，角色文件只允许这个 home），登记 scope 绑定试点克隆，`apps.json`、`rulesets.json` 已写；Mission 服务暂不打开，等 App 装到主仓库、试点路径批准后，再写 `ci-pilot.json` 并以 `OSSTACK_CONTAINED_CI_PILOT=shadow` 重启。CI 策略读回一致：仓库 id、`ci.yml` 的 workflow id 与 blob、七个作业都和 `osborn-studio__osstack.json` 相同；四条规则集的内容与放行单第 2 条一致。
    - B1 负责人要做的：把 `osborn-studio/osstack` 加进 App A（安装 178741375）和 App E（安装 178742757）的仓库范围；批准试点路径清单（最多 24 个文件，在登记表的路径规则内）和到期时间（最长 72 小时）；把放行单第 3 条的 Routine 文本贴进 Watcher 和 Merger；影子期两天后，清空普通合并队列、启用四条规则集、签发 `ci-pilot-release.json`。
    - B1 读回（2026-12-07）：主仓库的四条规则集（`main-quality` 26905093、`main-update` 26907056、`mission-history` 26905177、`mission-writers` 26907064）已建好，都是 `disabled`；App A、App E 还没装到主仓库。`rulesets-check.mjs --target main-repo-interim` 报不一致：它按过渡状态核对，不认识另外三条规则集；而且 `.github/rulesets/main-quality.json` 是五项检查，主仓库的 `main-quality` 按放行单是六项（多 `bridge-offline-node-tests`），另外 `strict` 为 true、条件写的是 `refs/heads/main`。这个脚本还没有对应试点的目标，放行时按放行单逐项读回这四个 id。
+   - **负责人 2026-12-07 批准的试点任务和路径**（按顺序，一次一条；路径清单只含下列 9 个文件，不含测试文件，所以修复也改不了测试）：
+     1. 文档：`docs/guides/command-reference.md`、`command-reference.en.md` 补上 `upgrade`、`task`、`attention`、`mission`（含 `ci-pilot-status`）四行。
+     2. CLI：`attention` 报 `not_found` 时提示 `watch` 需要这个 home 里已有的任务。文件 `packages/cli/src/attention-command.ts`、`.changeset/attention-not-found-hint.md`。
+     3. CLI：`mission ci-pilot-status` 加一行放行剩余小时数。文件 `packages/cli/src/contained-mission-command.ts`、`.changeset/ci-pilot-status-expiry-hours.md`。
+     4. 文档：`docs/guides/install-upgrade.md`、`install-upgrade.en.md` 写明 `osstack upgrade` 只管 launchd 固定的稳定版本，另建的 serving home（沙箱、试点）要手动升级。
+     5. 文档：`docs/guides/attention.md` 写明 `attention watch --task` 需要已有的任务行以及怎样得到。
+
+     自动修复只针对必需作业里登记的失败步骤（`check` 是 Test 步骤）。lint、typecheck、changeset 失败会让 Mission 停下，名额照样用掉。五条里能否自然出现一次“真实 CI 失败加同 PR 修复”不能保证，也不会为此故意放进错误；没有出现时，这一段只有沙箱 #31 的证据，由负责人决定是否足够。建议到期时间取上限 72 小时，从签发 `ci-pilot-release.json` 算起。
+   - B1 影子期开始（2026-12-07）：用 App A、App E 自身身份读回，两者都已装到主仓库（178741375：contents、pull_requests 写；178742757：contents 写，pull_requests、checks 读），与 ADR-006 一致。`ci-pilot.json` 已写（0600，目录 0700），含上面 9 个路径、两个安装 id、App E 私钥路径和四条规则集 id。`ai.osstack.pilot-osstack` 以 `OSSTACK_CONTAINED_MISSIONS=1`、`OSSTACK_CONTAINED_CI_PILOT=shadow` 重启，不用 Docker。`mission ci-pilot-status` 读回 `mode: shadow`、已登记 0、名额 5。影子期两天后，负责人清空普通合并队列、启用四条规则集、签发 release，再改成 `live`。
 
 ## 7. 不做
 
@@ -111,4 +120,4 @@
 | D7 | 等对方注册 npm | 见 §6 第 2 条 |
 | 服务主机 | 0.24.2（2026-12-07） | #598、#599；`osstack upgrade` 一条命令完成 |
 | B0 | 负责人决定跳过演练 A（2026-12-07）；沙箱 home 已建好 | 见 §6 第 4 条 |
-| B1 | 主机准备完成，等负责人安装 App、批准路径 | 见 §6 第 4 条 |
+| B1 | 影子期从 2026-12-07 开始；路径已批准，App A、App E 已装到主仓库 | 见 §6 第 4 条；两天后由负责人启用规则集、签发 release |
