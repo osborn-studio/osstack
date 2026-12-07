@@ -372,6 +372,24 @@ function freezeSummary(
   };
 }
 
+export const AUTONOMY_HELP = `osstack autonomy — guarded delivery control
+
+  osstack autonomy list [--repo ID] [--json]
+  osstack autonomy status RUN_ID [--json]
+  osstack autonomy approve RUN_ID --decision FILE [--reason TEXT] [--json]
+  osstack autonomy reject RUN_ID --decision FILE [--reason TEXT] [--json]
+  osstack autonomy resume RUN_ID [--json]
+  osstack autonomy health [--json]
+  osstack autonomy drill rollback --repo REPO_ID [--json]
+  osstack autonomy freeze list [--repo ID] [--json]
+  osstack autonomy freeze request REPO_ID [--json]
+  osstack autonomy freeze clear REPO_ID --request FILE --decision FILE --reason TEXT [--json]
+
+approve/reject import an externally signed Ed25519 decision. --actor string
+self-assertion is not accepted. Approval records authority only; resume executes.
+Production freeze clear requires a current scoped request plus an externally
+signed Ed25519 decision. TTY or --actor self-assertion cannot clear production.`;
+
 export async function handleAutonomyCommand(
   args: string[],
   depsValue: AutonomyCommandDeps,
@@ -388,23 +406,7 @@ export async function handleAutonomyCommand(
     || args.includes("--help")
     || args.includes("-h")
   ) {
-    deps.stdout?.(`osstack autonomy — guarded delivery control
-
-  osstack autonomy list [--repo ID] [--json]
-  osstack autonomy status RUN_ID [--json]
-  osstack autonomy approve RUN_ID --decision FILE [--reason TEXT] [--json]
-  osstack autonomy reject RUN_ID --decision FILE [--reason TEXT] [--json]
-  osstack autonomy resume RUN_ID [--json]
-  osstack autonomy health [--json]
-  osstack autonomy drill rollback --repo REPO_ID [--json]
-  osstack autonomy freeze list [--repo ID] [--json]
-  osstack autonomy freeze request REPO_ID [--json]
-  osstack autonomy freeze clear REPO_ID --request FILE --decision FILE --reason TEXT [--json]
-
-approve/reject import an externally signed Ed25519 decision. --actor string
-self-assertion is not accepted. Approval records authority only; resume executes.
-Production freeze clear requires a current scoped request plus an externally
-signed Ed25519 decision. TTY or --actor self-assertion cannot clear production.`);
+    deps.stdout?.(AUTONOMY_HELP);
     return 0;
   }
 

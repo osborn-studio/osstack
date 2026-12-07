@@ -18,11 +18,12 @@ import { flag, hasFlag, printJson } from "./supervisor-cli-support.js";
 export async function handlePolicyCommand(args: string[]): Promise<number> {
   const sub = args[0];
   const rest = args.slice(1);
-  if (sub === "check") return await policyCheck(rest);
-  if (sub === "help" || sub === "--help" || sub === "-h" || sub === undefined) {
+  // A help flag anywhere prints help before any DB open, write or subprocess.
+  if (sub === "help" || sub === undefined || args.includes("--help") || args.includes("-h")) {
     printPolicyHelp();
     return 0;
   }
+  if (sub === "check") return await policyCheck(rest);
   console.error(`osstack: unknown policy subcommand "${sub}"`);
   return 1;
 }

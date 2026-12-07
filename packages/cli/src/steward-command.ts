@@ -34,7 +34,8 @@ export async function handleStewardCommand(
   const stderr = deps.stderr ?? console.error;
   const sub = args[0];
 
-  if (sub === undefined || sub === "help" || sub === "--help" || sub === "-h") {
+  // A help flag anywhere prints help before any DB open, write or subprocess.
+  if (sub === undefined || sub === "help" || args.includes("--help") || args.includes("-h")) {
     printStewardHelp(stdout);
     return 0;
   }

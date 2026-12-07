@@ -341,6 +341,30 @@ async function rpc(method: string, params?: unknown, timeoutMs = 10_000): Promis
   });
 }
 
+/**
+ * True when a help flag appears anywhere in the arguments. Handlers check it
+ * before any RPC, DB open or file write, so `--help` and `-h` never run a
+ * command or become data such as a prompt, title or path (W17 class).
+ */
+function wantsHelp(args: readonly string[]): boolean {
+  return args.includes("--help") || args.includes("-h");
+}
+
+const INIT_HELP = `Usage: osstack init [dir]
+Create the OSBORN project layout in dir (default: the current directory).
+Existing files are kept. -h, --help prints this help.`;
+
+const KANBAN_HELP = `Usage:
+  osstack kanban board [--archived]
+  osstack kanban create <title> [--priority N] [--assignee A]
+  osstack kanban move <card_id> <status> [reason]
+  osstack kanban comment <card_id> <text>
+  osstack kanban subscribe <card_id> <platform> <chat_id> [thread_id]
+  osstack kanban events [--since N]
+Status is one of triage, todo, ready, running, blocked, done or archived.
+events drains the pending card events. The daemon must be running.
+-h, --help prints this help.`;
+
 export async function main(args = process.argv.slice(2)): Promise<number> {
   const cmd = args[0];
 
@@ -642,7 +666,8 @@ See docs/V2_REFACTOR_PLAN.md for the full roadmap.
   }
 
   if (cmd === "serve") {
-    if (args.includes("--install") || args.includes("--uninstall") || args.includes("--status")) {
+    // The management handler prints the serve help; a foreground daemon must not start.
+    if (args.includes("--install") || args.includes("--uninstall") || args.includes("--status") || wantsHelp(args)) {
       return await handleServeManagementCommand(args.slice(1));
     }
     // Control-plane boot guard (G1.2): an undeclared checkout must never serve
@@ -702,12 +727,20 @@ See docs/V2_REFACTOR_PLAN.md for the full roadmap.
   }
 
   if (cmd === "health") {
+    if (wantsHelp(args)) {
+      console.log("Usage: osstack health\nShow the daemon health. The daemon must be running.");
+      return 0;
+    }
     const out = await rpc("health");
     console.log(JSON.stringify(out, null, 2));
     return 0;
   }
 
   if (cmd === "status") {
+    if (wantsHelp(args)) {
+      console.log("Usage: osstack status\nCompare the CLI and daemon versions and show update availability.");
+      return 0;
+    }
     // Version handshake: compare this CLI binary against the live daemon and
     // surface update availability from the daemon's cached registry probe.
     console.log(`cli_version:      ${VERSION}`);
@@ -776,6 +809,10 @@ See docs/V2_REFACTOR_PLAN.md for the full roadmap.
   }
 
   if (cmd === "stats") {
+    if (wantsHelp(args)) {
+      console.log("Usage: osstack stats [--no-github]\nShow per-agent and loop metrics. The daemon must be running.\n--no-github skips the GitHub read for merged CI-chain pull requests.");
+      return 0;
+    }
     const resp = (await rpc("stats")) as { ok: boolean; result?: unknown; error?: { message: string } };
     if (!resp.ok) {
       console.error("osstack:", resp.error?.message ?? "stats failed");
@@ -889,6 +926,12 @@ See docs/V2_REFACTOR_PLAN.md for the full roadmap.
   }
 
   if (cmd === "autonomy") {
+    // Help returns before the state DB is created or opened.
+    if (args[1] === "help" || wantsHelp(args)) {
+      const { AUTONOMY_HELP } = await import("./autonomy-command.js");
+      console.log(AUTONOMY_HELP);
+      return 0;
+    }
     const dbPath = await ensureLocalStateDbPath();
     const { guardedOpenDb: openDb } = await import("./guarded-open-db.js");
     const db = openDb({ path: dbPath });
@@ -975,8 +1018,13 @@ See docs/V2_REFACTOR_PLAN.md for the full roadmap.
   }
 
   if (cmd === "stack") {
+    const { handleStackCommand, STACK_HELP } = await import("./stack-cli.js");
+    // Help returns before the state DB is created or opened.
+    if (wantsHelp(args)) {
+      console.log(STACK_HELP);
+      return 0;
+    }
     const dbPath = await ensureLocalStateDbPath();
-    const { handleStackCommand } = await import("./stack-cli.js");
     const { createProbeKanbanTransitionGuard } = await import("./probe-kanban-guard.js");
     return handleStackCommand(args.slice(1), {
       dbPath,
@@ -1131,7 +1179,8 @@ See docs/V2_REFACTOR_PLAN.md for the full roadmap.
     const sub = args[1];
     // Scheduling subcommands run through the daemon; bare `daily` (and its
     // flags like --json/--registry) stays the in-process manual brief.
-    if (sub === "schedule" || sub === "sessions" || sub === "unschedule") {
+    // handleDailyCommand prints the help for every daily form.
+    if ((sub === "schedule" || sub === "sessions" || sub === "unschedule") && !wantsHelp(args)) {
       return await handleDailyScheduleCommand(args.slice(1));
     }
     const { handleDailyCommand } = await import("./daily-command.js");
@@ -1198,6 +1247,15 @@ See docs/V2_REFACTOR_PLAN.md for the full roadmap.
 
   if (cmd === "init") {
     // S5 V1 shim: V2 equivalent of `osb-init`. Idempotent.
+    if (wantsHelp(args)) {
+      console.log(INIT_HELP);
+      return 0;
+    }
+    const unexpected = args.slice(1).find((arg) => arg.startsWith("-")) ?? args[2];
+    if (unexpected !== undefined) {
+      console.error(`osstack init: unexpected argument ${unexpected}\n${INIT_HELP}`);
+      return 2;
+    }
     const target = args[1] ?? process.cwd();
     const { initProject } = await import("@osstack/skills");
     const result = initProject(target);
@@ -1208,6 +1266,10 @@ See docs/V2_REFACTOR_PLAN.md for the full roadmap.
   }
 
   if (cmd === "killswitch") {
+    if (wantsHelp(args)) {
+      console.log("Usage: osstack killswitch\nCheck that the policy layer fired enough in the recent window. The daemon must be running.\nExit code 2 means the kill switch tripped.");
+      return 0;
+    }
     // F4 kill switch — warn if policy hasn't fired enough recently to justify itself.
     const resp = (await rpc("killswitch.check")) as { ok: boolean; result?: unknown; error?: { message: string } };
     if (!resp.ok) {
@@ -10248,6 +10310,9 @@ function parseLandBranchFlag(args: string[], useDaemon: boolean): string | undef
 }
 
 async function handleLoopCommand(args: string[], command: "loop" | "cockpit"): Promise<number> {
+  // A help flag anywhere selects the help branch below. Loop defaults, policy
+  // gates, state files and daemon RPC are never reached.
+  if (command === "loop" && wantsHelp(args)) args = ["help"];
   let resetBudget = false;
   if (args.includes("--reset-budget")) {
     const { explicitFlags } = await import("./loop-defaults.js");
@@ -11885,6 +11950,11 @@ function errorMessage(error: unknown): string {
 async function handleKanbanCommand(args: string[]): Promise<number> {
   const sub = args[0];
 
+  if (sub === undefined || sub === "help" || wantsHelp(args)) {
+    console.log(KANBAN_HELP);
+    return 0;
+  }
+
   if (sub === "board") {
     const includeArchived = args.includes("--archived");
     const resp = (await rpc("kanban.board", { include_archived: includeArchived })) as RpcResp;
@@ -11908,12 +11978,26 @@ async function handleKanbanCommand(args: string[]): Promise<number> {
   }
 
   if (sub === "create") {
-    const title = args.slice(1).filter((a) => !a.startsWith("--") && a !== flagValue(args, "--priority") && a !== flagValue(args, "--assignee")).join(" ");
+    const flags = new Map<string, string>();
+    const words: string[] = [];
+    for (let i = 1; i < args.length; i++) {
+      const arg = args[i]!;
+      if (!arg.startsWith("--")) { words.push(arg); continue; }
+      const value = args[++i];
+      const reason = arg !== "--priority" && arg !== "--assignee" ? `unknown flag ${arg}`
+        : flags.has(arg) ? `repeated flag ${arg}`
+        : value === undefined || value.startsWith("--") ? `${arg} requires a value`
+        : arg === "--priority" && !/^-?[0-9]+$/.test(value) ? "--priority requires an integer"
+        : undefined;
+      if (reason !== undefined) { console.error(`osstack kanban: ${reason}\n${KANBAN_HELP}`); return 2; }
+      flags.set(arg, value!);
+    }
+    const title = words.join(" ");
     if (!title) { console.error("osstack: kanban create requires a title"); return 1; }
-    const priorityRaw = flagValue(args, "--priority");
+    const priorityRaw = flags.get("--priority");
     const params: Record<string, unknown> = { title };
     if (priorityRaw !== undefined) params.priority = Number(priorityRaw);
-    const assignee = flagValue(args, "--assignee");
+    const assignee = flags.get("--assignee");
     if (assignee !== undefined) params.assignee = assignee;
     const resp = (await rpc("kanban.create", params)) as RpcResp;
     if (!resp.ok) { console.error("osstack:", resp.error?.message ?? "create failed"); return 1; }
@@ -11971,7 +12055,8 @@ async function handleKanbanCommand(args: string[]): Promise<number> {
 }
 
 async function handleDashboardCommand(args: string[]): Promise<number> {
-  const sub = args[0]?.startsWith("--") ? "summary" : (args[0] ?? "summary");
+  // A help flag anywhere selects the help branch below, before any RPC.
+  const sub = wantsHelp(args) ? "help" : args[0]?.startsWith("--") ? "summary" : (args[0] ?? "summary");
   const snapshotParams = dashboardSnapshotParams(args);
 
   if (sub === "summary") {

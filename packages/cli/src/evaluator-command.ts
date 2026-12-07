@@ -27,10 +27,8 @@ interface ChallengeInput {
 export async function handleEvaluatorCommand(args: string[]): Promise<number> {
   const sub = args[0];
   const rest = args.slice(1);
-  if (sub === "list") return await evaluatorList(rest);
-  if (sub === "challenge") return await evaluatorChallenge(rest);
-  if (sub === "promote") return await evaluatorPromote(rest);
-  if (sub === "help" || sub === "--help" || sub === "-h" || sub === undefined) {
+  // A help flag anywhere prints help before any DB open, write or subprocess.
+  if (sub === "help" || sub === undefined || args.includes("--help") || args.includes("-h")) {
     console.log(`osstack evaluator — versioned evaluators and epoch promotion
 
   evaluator list --repo <id> [--json]
@@ -41,6 +39,9 @@ export async function handleEvaluatorCommand(args: string[]): Promise<number> {
 `);
     return 0;
   }
+  if (sub === "list") return await evaluatorList(rest);
+  if (sub === "challenge") return await evaluatorChallenge(rest);
+  if (sub === "promote") return await evaluatorPromote(rest);
   console.error(`osstack: unknown evaluator subcommand "${sub}"`);
   return 1;
 }
