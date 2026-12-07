@@ -81,7 +81,11 @@
 1. ~~**完成 0.24.0 发布。**~~ 已完成（2026-12-01）。原因不是九个包都没配，而是 `@osstack/graph` 的 Trusted Publisher 已过期；发布脚本在第一个失败处停下，后面的包没有尝试，它们的配置一直有效。负责人在 npmjs.com 删除并重建了 `graph` 的配置，随后合并 0.24.1 的 Version Packages PR #595 发布（过程见 `RELEASING.md`“Trusted Publisher validation and expiry”）。
 2. **D7：** 负责人 2026-12-01 选定 `gilberthello` 为第二个 npm 维护人。对方还没有 npm 账号：注册并开启 2FA 后告知用户名，由负责人把对方邀请进 npm 组织 `osstack` 的 `developers` 团队（需要负责人的安全密钥）。
 3. ~~**T5 的决定。**~~ 设计 §6 的决定已按推荐执行；只剩 D-T5-4（第一个同事仓库和它的维护人），在 B1 之后由负责人决定。
-4. **B0、B1（设计 §4）。** 服务主机升级到 0.24.1（负责人批准）→ 沙箱 M-E5 演练 A、B → `osborn-studio/osstack` 生产试点放行（App A、App E 装到主仓库，规则集和放行单按 `docs/runbooks/bridge-ci-production-pilot.md`）。
+4. **B0、B1（设计 §4）。** ~~服务主机升级~~ → 沙箱 M-E5 演练 A、B → `osborn-studio/osstack` 生产试点放行（App A、App E 装到主仓库，规则集和放行单按 `docs/runbooks/bridge-ci-production-pilot.md`）。
+   - 服务主机：2026-12-07 用 `osstack upgrade` 从 0.23.0 升到 0.24.2（负责人批准）。0.24.2 的 changeset 只有 #598：`osstack upgrade` 能升级固定在 release 目录的 launchd 守护进程，`--help` 不再触发升级。升级前的数据库和 plist 备份在 `~/.osstack/backups/`，旧 release 目录保留，可以回退。
+   - B0 只读核对（2026-12-07）：#580、#581 已合并；沙箱 `osstack-verify.yml` 的 blob 等于登记值 `61fc9cbc…`；沙箱 `main-quality` 的五项必需检查与 `merger.json` 一致；`rulesets-check.mjs --target sandbox` 通过。
+   - B0 还差的都是负责人的事（`docs/runbooks/bridge.md` §6.5 第 0、1、3 步）：决定沙箱用哪个 serving home（`~/.osstack` 目前没有 `bridge/`，也没开 Mission 服务）；在 Grok 共用电脑上退出 `gilberthello` 的 `gh` 登录；在主机上填 `merger.json` 的 `live` 两项；打开 `OSSTACK_MERGER=1` 并重启。Mission 服务要用 Docker，需要负责人另外同意。
+   - B1 读回（2026-12-07）：主仓库的四条规则集（`main-quality` 26905093、`main-update` 26907056、`mission-history` 26905177、`mission-writers` 26907064）已建好，都是 `disabled`；App A、App E 还没装到主仓库。`rulesets-check.mjs --target main-repo-interim` 报不一致：它按过渡状态核对，不认识另外三条规则集；而且 `.github/rulesets/main-quality.json` 是五项检查，主仓库的 `main-quality` 按放行单是六项（多 `bridge-offline-node-tests`），另外 `strict` 为 true、条件写的是 `refs/heads/main`。这个脚本还没有对应试点的目标，放行时按放行单逐项读回这四个 id。
 
 ## 7. 不做
 
@@ -102,4 +106,5 @@
 | T8 | 已合并 | #593，`docs/runbooks/team-repository-onboarding.md` |
 | 发布 | 0.24.1 已发布 | #595；含 T1、T3、T6、T7。同事从这一版起装到这些改动 |
 | D7 | 等对方注册 npm | 见 §6 第 2 条 |
-| B0、B1 | 未开始 | 见 §6 第 4 条 |
+| 服务主机 | 0.24.2（2026-12-07） | #598、#599；`osstack upgrade` 一条命令完成 |
+| B0、B1 | 只读核对已完成，其余等负责人 | 见 §6 第 4 条 |
