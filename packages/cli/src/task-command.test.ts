@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { handleTaskCommand, type TaskCommandDeps } from "./task-command.js";
+import { handleTaskCommand, TASK_HELP, type TaskCommandDeps } from "./task-command.js";
 
 function commandDeps() {
   const rpc = vi.fn<TaskCommandDeps["rpc"]>(async () => ({
@@ -62,5 +62,58 @@ describe("task command module", () => {
     expect(await handleTaskCommand(["observe", "run_1", "17"], deps)).toBe(0);
 
     expect(observe).toHaveBeenCalledWith("run_1", 17);
+  });
+
+  // W17 class (task_96350375): a help flag was submitted as the prompt "--help".
+  it.each([
+    [["submit", "--help"]],
+    [["submit", "-h"]],
+    [["submit", "fix", "the", "bug", "--help"]],
+    [["submit", "--agent", "codex-cli", "-h"]],
+    [["status", "--help"]],
+    [["cancel", "-h"]],
+    [["observe", "run_1", "--help"]],
+    [["--help"]],
+    [["-h"]],
+    [["help"]],
+    [[]],
+  ])("prints help without touching the daemon (%j)", async (args) => {
+    const { deps, rpc, submit, observe, stdout, stderr } = commandDeps();
+
+    expect(await handleTaskCommand(args, deps)).toBe(0);
+
+    expect(stdout).toHaveBeenCalledWith(TASK_HELP);
+    expect(stderr).not.toHaveBeenCalled();
+    expect(submit).not.toHaveBeenCalled();
+    expect(rpc).not.toHaveBeenCalled();
+    expect(observe).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [["submit", "fix", "--model", "gpt"], "unknown flag --model"],
+    [["submit", "fix", "--kind"], "--kind requires a value"],
+    [["submit", "fix", "--kind", "--agent", "codex-cli"], "--kind requires a value"],
+    [["submit", "fix", "--tag", "a", "--tag", "b"], "repeated flag --tag"],
+    [["submit", "fix", "--max-iter", "zero"], "--max-iter requires a positive integer"],
+    [["status", "run_1", "--json"], "unexpected argument --json"],
+    [["cancel", "run_1", "run_2"], "unexpected argument run_2"],
+    [["observe", "run_1", "next"], "seq must be a non-negative integer"],
+  ])("rejects %j with exit 2 and submits nothing", async (args, reason) => {
+    const { deps, rpc, submit, observe, stderr } = commandDeps();
+
+    expect(await handleTaskCommand(args, deps)).toBe(2);
+
+    expect(stderr).toHaveBeenCalledWith(`osstack task: ${reason}\n${TASK_HELP}`);
+    expect(submit).not.toHaveBeenCalled();
+    expect(rpc).not.toHaveBeenCalled();
+    expect(observe).not.toHaveBeenCalled();
+  });
+
+  it("submits words after -- as prompt text", async () => {
+    const { deps, submit } = commandDeps();
+
+    expect(await handleTaskCommand(["submit", "--agent", "codex-cli", "--", "explain", "--help"], deps)).toBe(0);
+
+    expect(submit).toHaveBeenCalledWith({ prompt: "explain --help", agent_id: "codex-cli" });
   });
 });

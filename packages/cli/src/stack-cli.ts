@@ -29,6 +29,18 @@ export const PR_CARD_CHECKLIST: readonly string[] = [
 
 const USAGE = "osstack: usage: stack <ingest|board|move|check|timeline|runbook|recommend|retro> [...args]";
 
+export const STACK_HELP = `Usage:
+  osstack stack ingest --prs N[,N...] [--repo O/R] [--board B]
+  osstack stack board [--board B]
+  osstack stack move <card> <status> [--reason R]
+  osstack stack check <card> <idx> (--pass|--fail|--pending) [--detail D]
+  osstack stack timeline [--board B] [--card C]
+  osstack stack runbook [--board B]
+  osstack stack recommend <card> [--assign]
+  osstack stack retro [--board B] [--write] [--out P]
+A bare number as <card> means the pull request card pr-<number>.
+-h, --help prints this help.`;
+
 /**
  * Resolve a user-supplied card argument to a card id: a bare integer like
  * "47" is shorthand for "pr-47" (matching the ids ingest creates); anything
@@ -40,6 +52,11 @@ export function resolveCardId(arg: string): string {
 
 export async function handleStackCommand(args: string[], deps?: StackCliDeps): Promise<number> {
   const sub = args[0];
+  // A help flag anywhere prints help before the state DB is opened.
+  if (sub === "help" || args.includes("--help") || args.includes("-h")) {
+    (deps?.out ?? console.log)(STACK_HELP);
+    return 0;
+  }
   switch (sub) {
     case "ingest":
       return await stackIngest(args.slice(1), deps);

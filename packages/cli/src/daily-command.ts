@@ -303,8 +303,22 @@ async function readDependencyObligationSummary(
   }
 }
 
+export const DAILY_HELP = `Usage:
+  osstack daily [--registry P] [--workspace P] [--json]
+  osstack daily schedule --interval-ms N [--registry P] [--workspace P] [--schedule EXPR] [--json]
+  osstack daily sessions [--json]
+  osstack daily unschedule <daily_session_id> [--json]
+daily prints the read-only portfolio brief and saves it under $OSSTACK_HOME/daily-briefs.
+schedule, sessions and unschedule manage daemon daily-brief sessions. The daemon must be running.
+-h, --help prints this help.`;
+
 export async function handleDailyCommand(args: string[], deps: DailyCliDeps = {}): Promise<number> {
   const out = deps.out ?? console.log;
+  // A help flag anywhere prints help before any brief, network read or daemon RPC.
+  if (args.includes("--help") || args.includes("-h")) {
+    out(DAILY_HELP);
+    return 0;
+  }
 
   // Thin wrapper: parse flags → runDailyBrief → render. All composition lives
   // in runDailyBrief so the daemon and the CLI produce identical briefs.
