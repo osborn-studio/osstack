@@ -27,6 +27,22 @@ export async function handleHermesCommand(
   const stderr = deps.stderr ?? console.error;
   const sub = args[0];
 
+  // A help flag anywhere prints help before any RPC or browser launch.
+  if (sub === "help" || sub === undefined || args.includes("--help") || args.includes("-h")) {
+    stdout(`osstack hermes — bridge commands
+
+  osstack hermes health           Show bridge config + reachability
+  osstack hermes dashboard        Open the Hermes WebUI in a browser
+  osstack hermes register-cron    Print example \`hermes cron\` snippets
+
+Env:
+  HERMES_BIN              Override hermes binary path
+  HERMES_KANBAN_BOARD     Board slug for sync (sync is OFF unless set)
+  HERMES_WEBUI_PORT/HOST  Where the WebUI listens (default 127.0.0.1:8787)
+`);
+    return 0;
+  }
+
   if (sub === "health") {
     const response = (await deps.rpc("hermes.health")) as HermesCommandRpcResponse;
     if (!response.ok) {
@@ -61,21 +77,6 @@ hermes cron add --schedule "30 3 * * *" --name osstack-prune -- \\
 
 # 3) Weekly skill-registry check (skill-registry lands in S6; placeholder for now).
 # hermes cron add --schedule "0 4 * * 1" --name osstack-skills-check -- osstack skills check
-`);
-    return 0;
-  }
-
-  if (sub === "help" || sub === undefined) {
-    stdout(`osstack hermes — bridge commands
-
-  osstack hermes health           Show bridge config + reachability
-  osstack hermes dashboard        Open the Hermes WebUI in a browser
-  osstack hermes register-cron    Print example \`hermes cron\` snippets
-
-Env:
-  HERMES_BIN              Override hermes binary path
-  HERMES_KANBAN_BOARD     Board slug for sync (sync is OFF unless set)
-  HERMES_WEBUI_PORT/HOST  Where the WebUI listens (default 127.0.0.1:8787)
 `);
     return 0;
   }
