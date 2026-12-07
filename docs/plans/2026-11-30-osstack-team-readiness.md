@@ -85,6 +85,9 @@
    - 服务主机：2026-12-07 用 `osstack upgrade` 从 0.23.0 升到 0.24.2（负责人批准）。0.24.2 的 changeset 只有 #598：`osstack upgrade` 能升级固定在 release 目录的 launchd 守护进程，`--help` 不再触发升级。升级前的数据库和 plist 备份在 `~/.osstack/backups/`，旧 release 目录保留，可以回退。
    - B0 只读核对（2026-12-07）：#580、#581 已合并；沙箱 `osstack-verify.yml` 的 blob 等于登记值 `61fc9cbc…`；沙箱 `main-quality` 的五项必需检查与 `merger.json` 一致；`rulesets-check.mjs --target sandbox` 通过。
    - B0 还差的都是负责人的事（`docs/runbooks/bridge.md` §6.5 第 0、1、3 步）：决定沙箱用哪个 serving home（`~/.osstack` 目前没有 `bridge/`，也没开 Mission 服务）；在 Grok 共用电脑上退出 `gilberthello` 的 `gh` 登录；在主机上填 `merger.json` 的 `live` 两项；打开 `OSSTACK_MERGER=1` 并重启。Mission 服务要用 Docker，需要负责人另外同意。
+   - **负责人 2026-12-07 决定：跳过演练 A，直接开始 B1。** 原因：演练 A 检验的 M-E5 合并路线（`merger.json` + Actions 验证）和评审驱动的修订路线（`OSSTACK_BRIDGE=1`）在代码里都限定只在沙箱（`MERGER_LIVE_SANDBOX_ONLY`、`BRIDGE_LIVE_SANDBOX_ONLY`）；B1 走的是 CI 试点路线（`ci-pilot.json`），代码上不依赖 M-E5。沙箱 serving home 已经建好（launchd `ai.osstack.sandbox`，App E 为 shadow），演练 A 以后随时可以跑。
+   - B1 主机准备（2026-12-07）：试点用独立的 home 和 launchd 任务 `ai.osstack.pilot-osstack`（0.24.2，角色文件只允许这个 home），登记 scope 绑定试点克隆，`apps.json`、`rulesets.json` 已写；Mission 服务暂不打开，等 App 装到主仓库、试点路径批准后，再写 `ci-pilot.json` 并以 `OSSTACK_CONTAINED_CI_PILOT=shadow` 重启。CI 策略读回一致：仓库 id、`ci.yml` 的 workflow id 与 blob、七个作业都和 `osborn-studio__osstack.json` 相同；四条规则集的内容与放行单第 2 条一致。
+   - B1 负责人要做的：把 `osborn-studio/osstack` 加进 App A（安装 178741375）和 App E（安装 178742757）的仓库范围；批准试点路径清单（最多 24 个文件，在登记表的路径规则内）和到期时间（最长 72 小时）；把放行单第 3 条的 Routine 文本贴进 Watcher 和 Merger；影子期两天后，清空普通合并队列、启用四条规则集、签发 `ci-pilot-release.json`。
    - B1 读回（2026-12-07）：主仓库的四条规则集（`main-quality` 26905093、`main-update` 26907056、`mission-history` 26905177、`mission-writers` 26907064）已建好，都是 `disabled`；App A、App E 还没装到主仓库。`rulesets-check.mjs --target main-repo-interim` 报不一致：它按过渡状态核对，不认识另外三条规则集；而且 `.github/rulesets/main-quality.json` 是五项检查，主仓库的 `main-quality` 按放行单是六项（多 `bridge-offline-node-tests`），另外 `strict` 为 true、条件写的是 `refs/heads/main`。这个脚本还没有对应试点的目标，放行时按放行单逐项读回这四个 id。
 
 ## 7. 不做
@@ -107,4 +110,5 @@
 | 发布 | 0.24.1 已发布 | #595；含 T1、T3、T6、T7。同事从这一版起装到这些改动 |
 | D7 | 等对方注册 npm | 见 §6 第 2 条 |
 | 服务主机 | 0.24.2（2026-12-07） | #598、#599；`osstack upgrade` 一条命令完成 |
-| B0、B1 | 只读核对已完成，其余等负责人 | 见 §6 第 4 条 |
+| B0 | 负责人决定跳过演练 A（2026-12-07）；沙箱 home 已建好 | 见 §6 第 4 条 |
+| B1 | 主机准备完成，等负责人安装 App、批准路径 | 见 §6 第 4 条 |
