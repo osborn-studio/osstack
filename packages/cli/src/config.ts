@@ -58,6 +58,12 @@ export async function handleConfigCommand(
   deps: ConfigCommandDeps = {},
 ): Promise<number> {
   const sub = args[0];
+  // A help flag anywhere prints help: `config init --help` must not write the
+  // config file, and `config use --help` must not read "--help" as a profile.
+  if (args.includes("--help") || args.includes("-h")) {
+    printConfigHelp();
+    return 0;
+  }
   switch (sub) {
     case undefined:
     case "show":

@@ -29,13 +29,8 @@ import {
 export async function handleImproveCommand(args: string[]): Promise<number> {
   const sub = args[0];
   const rest = args.slice(1);
-  if (sub === "propose") return await improvePropose(rest);
-  if (sub === "apply") return await improveApply(rest);
-  if (["inspect", "approve", "execute", "status", "stop", "baseline", "deliver"].includes(sub ?? "")) {
-    const { handleImprovementExecutionCommand } = await import("./improvement-execution-command.js");
-    return handleImprovementExecutionCommand(sub!, rest);
-  }
-  if (sub === "help" || sub === "--help" || sub === "-h" || sub === undefined) {
+  // A help flag anywhere prints help before any DB open, write or subprocess.
+  if (sub === "help" || sub === undefined || args.includes("--help") || args.includes("-h")) {
     console.log(`osstack improve — proposals from feedback assets
 
   improve propose --repo <id> [--from-assets] [--registry P] [--json]
@@ -63,6 +58,12 @@ export async function handleImproveCommand(args: string[]): Promise<number> {
   baseline exports all matching attempts; candidate verification is not PR delivery or effectiveness.
 `);
     return 0;
+  }
+  if (sub === "propose") return await improvePropose(rest);
+  if (sub === "apply") return await improveApply(rest);
+  if (["inspect", "approve", "execute", "status", "stop", "baseline", "deliver"].includes(sub ?? "")) {
+    const { handleImprovementExecutionCommand } = await import("./improvement-execution-command.js");
+    return handleImprovementExecutionCommand(sub!, rest);
   }
   console.error(`osstack: unknown improve subcommand "${sub}"`);
   return 1;

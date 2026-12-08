@@ -38,14 +38,15 @@ export async function handleSuperviseCommand(args: string[]): Promise<number> {
   const sub = args[0];
   const rest = args.slice(1);
 
+  // A help flag anywhere prints help before any DB open, write or subprocess.
+  if (sub === "help" || sub === undefined || args.includes("--help") || args.includes("-h")) {
+    printSuperviseHelp();
+    return 0;
+  }
   if (sub === "register") return await superviseRegister(rest);
   if (sub === "scan") return await superviseScan(rest);
   if (sub === "report") return await superviseReport(rest);
   if (sub === "init-loop-doc") return await superviseInitLoopDoc(rest);
-  if (sub === "help" || sub === "--help" || sub === "-h" || sub === undefined) {
-    printSuperviseHelp();
-    return 0;
-  }
   console.error(`osstack: unknown supervise subcommand "${sub}"`);
   return 1;
 }
@@ -174,6 +175,10 @@ async function superviseInitLoopDoc(args: string[]): Promise<number> {
 
 export async function handleFeedbackCommand(args: string[]): Promise<number> {
   const sub = args[0];
+  if (args.includes("--help") || args.includes("-h")) {
+    console.log("Usage: osstack feedback assets [--repo ID] [--status S] [--limit N] [--json]\nList feedback assets from the local state database.");
+    return 0;
+  }
   if (sub !== "assets") {
     console.error(`osstack: unknown feedback subcommand "${sub ?? ""}" (expected: assets)`);
     return 1;
@@ -208,6 +213,10 @@ export async function handleFeedbackCommand(args: string[]): Promise<number> {
 
 export async function handleAdversarialCommand(args: string[]): Promise<number> {
   const sub = args[0];
+  if (args.includes("--help") || args.includes("-h")) {
+    console.log("Usage: osstack adversarial list [--repo ID] [--limit N] [--json]\nList adversarial anchor cases from the local state database.");
+    return 0;
+  }
   if (sub !== "list") {
     console.error(`osstack: unknown adversarial subcommand "${sub ?? ""}" (expected: list)`);
     return 1;
@@ -241,6 +250,10 @@ export async function handleAdversarialCommand(args: string[]): Promise<number> 
 
 export async function handleMetaCommand(args: string[]): Promise<number> {
   const sub = args[0];
+  if (args.includes("--help") || args.includes("-h")) {
+    console.log("Usage: osstack meta eval [--repo ID] [--json]\nPrint advisory meta-evaluation counts. This command changes no state.");
+    return 0;
+  }
   if (sub !== "eval") {
     console.error(`osstack: unknown meta subcommand "${sub ?? ""}" (expected: eval)`);
     return 1;

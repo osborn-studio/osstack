@@ -33,6 +33,22 @@ export async function handleSkillsCommand(
   const sub = args[0];
   const path = resolveManifestPath();
 
+  // A help flag anywhere prints help: `skills remove --help` must not edit the manifest.
+  if (sub === "help" || args.includes("--help") || args.includes("-h")) {
+    stdout(`osstack skills — external skill registry (S6)
+
+  osstack skills list                       Show tracked sources + versions
+  osstack skills add <id> <origin> [ref]    Add or update a source
+  osstack skills remove <id>                Remove a source
+  osstack skills check                      Compare blessed_sha vs origin HEAD
+  osstack skills bless <id>                 Pin the current HEAD as blessed
+  osstack skills help                       This help
+
+Manifest path: ${path}
+`);
+    return 0;
+  }
+
   if (sub === "list" || sub === undefined) {
     const manifest = loadManifest(path);
     stdout(`Skill manifest: ${path}`);
@@ -131,21 +147,6 @@ export async function handleSkillsCommand(
     });
     saveManifest(next, path);
     stdout(`blessed ${id} @ ${entry.current_sha.slice(0, 12)}`);
-    return 0;
-  }
-
-  if (sub === "help") {
-    stdout(`osstack skills — external skill registry (S6)
-
-  osstack skills list                       Show tracked sources + versions
-  osstack skills add <id> <origin> [ref]    Add or update a source
-  osstack skills remove <id>                Remove a source
-  osstack skills check                      Compare blessed_sha vs origin HEAD
-  osstack skills bless <id>                 Pin the current HEAD as blessed
-  osstack skills help                       This help
-
-Manifest path: ${path}
-`);
     return 0;
   }
 
