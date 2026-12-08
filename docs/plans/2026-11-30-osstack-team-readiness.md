@@ -81,7 +81,24 @@
 1. ~~**完成 0.24.0 发布。**~~ 已完成（2026-12-01）。原因不是九个包都没配，而是 `@osstack/graph` 的 Trusted Publisher 已过期；发布脚本在第一个失败处停下，后面的包没有尝试，它们的配置一直有效。负责人在 npmjs.com 删除并重建了 `graph` 的配置，随后合并 0.24.1 的 Version Packages PR #595 发布（过程见 `RELEASING.md`“Trusted Publisher validation and expiry”）。
 2. **D7：** 负责人 2026-12-01 选定 `gilberthello` 为第二个 npm 维护人。对方还没有 npm 账号：注册并开启 2FA 后告知用户名，由负责人把对方邀请进 npm 组织 `osstack` 的 `developers` 团队（需要负责人的安全密钥）。
 3. ~~**T5 的决定。**~~ 设计 §6 的决定已按推荐执行；只剩 D-T5-4（第一个同事仓库和它的维护人），在 B1 之后由负责人决定。
-4. **B0、B1（设计 §4）。** 服务主机升级到 0.24.1（负责人批准）→ 沙箱 M-E5 演练 A、B → `osborn-studio/osstack` 生产试点放行（App A、App E 装到主仓库，规则集和放行单按 `docs/runbooks/bridge-ci-production-pilot.md`）。
+4. **B0、B1（设计 §4）。** ~~服务主机升级~~ → 沙箱 M-E5 演练 A、B → `osborn-studio/osstack` 生产试点放行（App A、App E 装到主仓库，规则集和放行单按 `docs/runbooks/bridge-ci-production-pilot.md`）。
+   - 服务主机：2026-12-07 用 `osstack upgrade` 从 0.23.0 升到 0.24.2（负责人批准）。0.24.2 的 changeset 只有 #598：`osstack upgrade` 能升级固定在 release 目录的 launchd 守护进程，`--help` 不再触发升级。升级前的数据库和 plist 备份在 `~/.osstack/backups/`，旧 release 目录保留，可以回退。
+   - B0 只读核对（2026-12-07）：#580、#581 已合并；沙箱 `osstack-verify.yml` 的 blob 等于登记值 `61fc9cbc…`；沙箱 `main-quality` 的五项必需检查与 `merger.json` 一致；`rulesets-check.mjs --target sandbox` 通过。
+   - B0 还差的都是负责人的事（`docs/runbooks/bridge.md` §6.5 第 0、1、3 步）：决定沙箱用哪个 serving home（`~/.osstack` 目前没有 `bridge/`，也没开 Mission 服务）；在 Grok 共用电脑上退出 `gilberthello` 的 `gh` 登录；在主机上填 `merger.json` 的 `live` 两项；打开 `OSSTACK_MERGER=1` 并重启。Mission 服务要用 Docker，需要负责人另外同意。
+   - **负责人 2026-12-07 决定：跳过演练 A，直接开始 B1。** 原因：演练 A 检验的 M-E5 合并路线（`merger.json` + Actions 验证）和评审驱动的修订路线（`OSSTACK_BRIDGE=1`）在代码里都限定只在沙箱（`MERGER_LIVE_SANDBOX_ONLY`、`BRIDGE_LIVE_SANDBOX_ONLY`）；B1 走的是 CI 试点路线（`ci-pilot.json`），代码上不依赖 M-E5。沙箱 serving home 已经建好（launchd `ai.osstack.sandbox`，App E 为 shadow），演练 A 以后随时可以跑。
+   - B1 主机准备（2026-12-07）：试点用独立的 home 和 launchd 任务 `ai.osstack.pilot-osstack`（0.24.2，角色文件只允许这个 home），登记 scope 绑定试点克隆，`apps.json`、`rulesets.json` 已写；Mission 服务暂不打开，等 App 装到主仓库、试点路径批准后，再写 `ci-pilot.json` 并以 `OSSTACK_CONTAINED_CI_PILOT=shadow` 重启。CI 策略读回一致：仓库 id、`ci.yml` 的 workflow id 与 blob、七个作业都和 `osborn-studio__osstack.json` 相同；四条规则集的内容与放行单第 2 条一致。
+   - B1 负责人要做的：把 `osborn-studio/osstack` 加进 App A（安装 178741375）和 App E（安装 178742757）的仓库范围；批准试点路径清单（最多 24 个文件，在登记表的路径规则内）和到期时间（最长 72 小时）；把放行单第 3 条的 Routine 文本贴进 Watcher 和 Merger；影子期两天后，清空普通合并队列、启用四条规则集、签发 `ci-pilot-release.json`。
+   - B1 读回（2026-12-07）：主仓库的四条规则集（`main-quality` 26905093、`main-update` 26907056、`mission-history` 26905177、`mission-writers` 26907064）已建好，都是 `disabled`；App A、App E 还没装到主仓库。`rulesets-check.mjs --target main-repo-interim` 报不一致：它按过渡状态核对，不认识另外三条规则集；而且 `.github/rulesets/main-quality.json` 是五项检查，主仓库的 `main-quality` 按放行单是六项（多 `bridge-offline-node-tests`），另外 `strict` 为 true、条件写的是 `refs/heads/main`。这个脚本还没有对应试点的目标，放行时按放行单逐项读回这四个 id。
+   - **负责人 2026-12-07 批准的试点任务和路径**（按顺序，一次一条；路径清单只含下列 9 个文件，不含测试文件，所以修复也改不了测试）：
+     1. 文档：`docs/guides/command-reference.md`、`command-reference.en.md` 补上 `upgrade`、`task`、`attention`、`mission`（含 `ci-pilot-status`）四行。
+     2. CLI：`attention` 报 `not_found` 时提示 `watch` 需要这个 home 里已有的任务。文件 `packages/cli/src/attention-command.ts`、`.changeset/attention-not-found-hint.md`。
+     3. CLI：`mission ci-pilot-status` 加一行放行剩余小时数。文件 `packages/cli/src/contained-mission-command.ts`、`.changeset/ci-pilot-status-expiry-hours.md`。
+     4. 文档：`docs/guides/install-upgrade.md`、`install-upgrade.en.md` 写明 `osstack upgrade` 只管 launchd 固定的稳定版本，另建的 serving home（沙箱、试点）要手动升级。
+     5. 文档：`docs/guides/attention.md` 写明 `attention watch --task` 需要已有的任务行以及怎样得到。
+
+     自动修复只针对必需作业里登记的失败步骤（`check` 是 Test 步骤）。lint、typecheck、changeset 失败会让 Mission 停下，名额照样用掉。五条里能否自然出现一次“真实 CI 失败加同 PR 修复”不能保证，也不会为此故意放进错误；没有出现时，这一段只有沙箱 #31 的证据，由负责人决定是否足够。建议到期时间取上限 72 小时，从签发 `ci-pilot-release.json` 算起。
+   - B1 影子期开始（2026-12-07）：用 App A、App E 自身身份读回，两者都已装到主仓库（178741375：contents、pull_requests 写；178742757：contents 写，pull_requests、checks 读），与 ADR-006 一致。`ci-pilot.json` 已写（0600，目录 0700），含上面 9 个路径、两个安装 id、App E 私钥路径和四条规则集 id。`ai.osstack.pilot-osstack` 以 `OSSTACK_CONTAINED_MISSIONS=1`、`OSSTACK_CONTAINED_CI_PILOT=shadow` 重启，不用 Docker。`mission ci-pilot-status` 读回 `mode: shadow`、已登记 0、名额 5。影子期两天后，负责人清空普通合并队列、启用四条规则集、签发 release，再改成 `live`。放行单第 3 条的 Watcher、Merger 试点 Routine 是否已加上，截至当天负责人尚未确认，上线前由负责人确认。Routine 只在出现 `osstack-publisher[bot]` 的 Mission PR 后才会执行，所以要到第一条 live Mission 才能核对它的实际行为。
+   - B1 影子读回（2026-12-07，只读）：`ci.yml` 在 main、0.24.2 标签和试点 release 里的 blob 都是 `ce713372`，和策略固定的一致。最近合并的 10 个 PR（#590–#601）在 head 上都有策略登记的 7 个作业，均来自 GitHub Actions（App 15368），同一次运行，全部成功。Watcher 账号 `Rubebun-Jadeem` 是用户 243772068（User、仓库 admin、评审 association 为 MEMBER），满足 App E 对审批人和合并评论作者的要求；9 个 PR 由它在 head 上批准并合并，#595 由 gilberthello 批准并合并。普通 PR 的批准正文没有 `verify-osstack: pass` 行，这在意料之中，这一行只属于 Mission 路由。试点账本读回为空，daemon 重启后无报错。#597（Watcher 的 verify-osstack 维护 PR）的最新 head `9f9066d0` 没有 CI 运行，清空合并队列前需要重新触发或关闭。
 
 ## 7. 不做
 
@@ -102,4 +119,6 @@
 | T8 | 已合并 | #593，`docs/runbooks/team-repository-onboarding.md` |
 | 发布 | 0.24.1 已发布 | #595；含 T1、T3、T6、T7。同事从这一版起装到这些改动 |
 | D7 | 等对方注册 npm | 见 §6 第 2 条 |
-| B0、B1 | 未开始 | 见 §6 第 4 条 |
+| 服务主机 | 0.24.2（2026-12-07） | #598、#599；`osstack upgrade` 一条命令完成 |
+| B0 | 负责人决定跳过演练 A（2026-12-07）；沙箱 home 已建好 | 见 §6 第 4 条 |
+| B1 | 影子期从 2026-12-07 开始；路径已批准，App A、App E 已装到主仓库 | 见 §6 第 4 条；两天后由负责人启用规则集、签发 release |

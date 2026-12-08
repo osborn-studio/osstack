@@ -530,7 +530,7 @@ osstack mission recheck-rearm --mission <根 Mission> --attempt <expected_attemp
 **第 0 步：前提（负责人）**
 
 1. #580（非 App E 合并提醒，迁移 66）和 #581（影子报告 `ready / not_ready`）已合并。
-2. 发新版并升级**沙箱用的 serving home**。这是发布和部署，每次先停下来由负责人批准。2026-11-26 读回：常驻守护进程 `ai.osstack.daemon` 仍是 0.23.0（2026-11-01），没有 `bridge/merger.json`，早于 G3′（#576）、工作流固定（#578）和 #580。旧版本不认 `verify_actions`，`merger.json` 校验失败时 `serve` 直接退出（§5.7），所以**先升级，再放 `merger.json`**。
+2. 发新版并升级**沙箱用的 serving home**。这是发布和部署，每次先停下来由负责人批准。旧版本不认 `verify_actions`，`merger.json` 校验失败时 `serve` 直接退出（§5.7），所以**先升级，再放 `merger.json`**。2026-12-07 读回：常驻守护进程 `ai.osstack.daemon` 已由负责人批准、用 `osstack upgrade` 升到 0.24.2（release `npm-cli-0.24.2-20261207`，数据库 schema 66，含 #576、#578、#580）。这个 home（`~/.osstack`）没有 `bridge/` 目录，服务环境里也没有 Mission 相关变量（§2.1）。要用它做沙箱 home，还需要先按 §2.1 打开 Mission 服务（含 Docker 配置），再按 §2.2 放沙箱的 `apps.json`、`rulesets.json`、`producers.json` 和 `merger.json`；也可以另开一个只服务沙箱的 home。由负责人决定。
 3. 按 §6 末段，一个 serving home 只服务一个仓库。不要把沙箱的 `merger.json` 放进服务主仓库的 home。
 4. Grok 共用电脑上的 `gh` 只保留 Bot 账号：在那台电脑上以 `box` 用户执行 `gh auth logout --hostname github.com --user gilberthello`，再用 `gh auth status` 确认只剩 `Rubebun-Jadeem`。原因：`gilberthello` 是计入批准者，也是 admin，留在共用电脑上等于让所有 Bot 能以负责人身份批准（设计 §5b 第 3 条）。
 

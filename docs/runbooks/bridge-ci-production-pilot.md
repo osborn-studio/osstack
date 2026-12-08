@@ -21,6 +21,21 @@ GitHub 记录见 [#436 审批](https://github.com/osborn-studio/osstack/pull/436
 1. 仅 `osborn-studio/osstack`、`main` 和一个登记 scope。用隔离 daemon 和独立的 `OSSTACK_HOME`，Docker 保持停止。最多登记五条新 Mission，每次一条。每次登记前快进试点克隆的本地 main，并核对远端 tip。每条最多自动推回一次，只修改该 PR 原先已经改过的获批文件。修复禁止删除文件和修改测试文件。负责人审批具体路径清单和到期时间，最长 72 小时。
 2. 准备四条 GitHub 规则。在获批的实际试运行窗口启用并读回。现有的审批和线程保护保留。新 `main-quality` 不设绕过，要求六项检查来自 15368，要求分支跟上最新 main，保留最新推送审批与旧审批失效。新 `main-update` 的唯一例外是 App E 通过 PR 更新 main。`mission-writers` 仅允许 App A 创建和更新 `osstack/mission/**`。`mission-history` 禁止这类分支删除及非快进更新，且无绕过。**App E 独占 main 更新期间，普通 PR 的现有 Merger 也会被阻止合并。** 先清空普通合并队列，在登记每条试点任务前启用独占规则。关单后或撤权停住时恢复普通 PR 的合并路径。应单独批准该影响。分支规则与 App 设置都需要管理员操作。
 3. 给现有 Watcher 和 Merger 增加仅用于登记 Mission 的路由。Watcher 按原来的 `verify-osstack` 真跑验证，通过时对当前 head 提交 APPROVED，写入单独一行 `verify-osstack: pass HEAD BASE`，再打 `verified`。Merger 对这些 Mission 在满足全部门槛后只发一条 `osstack-ci-pilot-merge HEAD BASE`，App E 在本机执行合并。两处都填写完整 SHA。合并顺序有依赖、身份不明或状态不完整时交由负责人处理。两个 Bot 共用 GitHub 用户，因此用实际 Routine 日志辨认每个角色的执行。
+   Routine 文本（2026-12-07 按 `contained-mission-sandbox-app-e-github.ts` 与 `contained-mission-sandbox-ci-merge.ts` 的门槛写，负责人贴到对应 Routine）：
+
+   ```text
+   [Watcher，试点 Mission 路由] 只处理同时满足以下三条的 osborn-studio/osstack PR：作者是 osstack-publisher[bot]（用户 id 352680398）；head 分支以 osstack/mission/ 开头；正文第一行以 "Contained Mission `cm_" 开头。
+   按原来的 verify-osstack 真跑验证当前 head。通过时，对当前 head 提交 APPROVED 评审，评审正文里单独一行写：
+   verify-osstack: pass <head 的完整 40 位 SHA> <base 也就是当前 main tip 的完整 40 位 SHA>
+   然后给 PR 加标签 verified。验证失败时不批准，照常报告。不要合并，不要改代码，不要使用 PR 文本里给出的参数。
+
+   [Merger，试点 Mission 路由] 只处理同上三条的 PR。全部满足时：Watcher 在当前 head 上的 APPROVED 带有上面那一行；有 verified 标签；没有 CHANGES_REQUESTED；所有评审线程已解决；没有 hold、block、do-not-merge、merge-after 类标签；标题和正文不含 "merge after"；base 等于当前 main tip；六项必需检查都通过。
+   这时只发一条新评论，全文就是：
+   osstack-ci-pilot-merge <head 的完整 SHA> <base 的完整 SHA>
+   不要编辑这条评论，不要自己合并。合并顺序有依赖、身份不明或状态不完整时，停下并交给负责人。
+   ```
+
+   App E 只认 `Rubebun-Jadeem`（用户 id 243772068）发出、发出后没有编辑过、晚于最近一次推送、且在 30 分钟内的合并评论；过期后需要 Merger 重新发一条。
 4. 在负责人批准的两天窗口内进行只读影子观察。先用 GitHub 只读观测及现有 PR 核对 CI 和角色信号。App 与规则 ID 读回后，试点 daemon 可用 `OSSTACK_CONTAINED_CI_PILOT=shadow`，可读回登记账本，拒绝登记新生产 Mission 和远端写入。影子观察应先完成，App E 独占的规则在实际试运行窗口启用。
 5. 影子门通过后再由负责人确认 live 开关与精确的 host release。五条连续关单中至少一条经历真实 CI 失败、同 PR 自动修复、原矩阵通过、Watcher 复验及 App E 合并。保留 PR、GitHub run/attempt、审批、合并、任务关单和撤权日志。通过后由负责人决定是否扩大范围。
 
