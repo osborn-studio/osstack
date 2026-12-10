@@ -127,6 +127,28 @@ describe('single-scope production CI pilot', () => {
     } finally { f.close(); }
   });
 
+  it('keeps all five slots consumed after roots are abandoned before any write', () => {
+    const f = fixture();
+    try {
+      f.writeRelease();
+      const { missions, principal, scope } = f.rig;
+      for (let n = 1; n <= 5; n++) {
+        const binding = f.bind();
+        const branch = `osstack/mission/abandoned-${n}`;
+        const worktree = join(f.rig.root, `worktree-${n}`);
+        const mission = missions.authorize(principal, { scope_id: scope.scope_id,
+          spec: { ...f.spec, branch, worktree_path: worktree }, claim: { repo_identity: `repo${n}`, branch, worktree_identity: worktree } }, 2000);
+        missions.record(mission.mission_id, 'ci_pilot_root_bound', binding, 2000);
+        const halted = missions.transition(mission.mission_id, { if_revision: mission.revision, to: 'awaiting_decision',
+          event: { kind: 'halted', payload: { reason: 'workspace_failed:HARDENED_GIT_OUTPUT_LIMIT' } } }, 2000);
+        missions.transition(mission.mission_id, { if_revision: halted.revision, to: 'abandoned',
+          event: { kind: 'decision_abandon', payload: {} } }, 2000);
+      }
+      expect(f.pilot.status(f.rig.missions, 2000)).toMatchObject({ roots_bound: 5, roots_open: 0 });
+      expect(f.bind).toThrow('CI_PILOT_NOT_AUTHORIZED');
+    } finally { f.close(); }
+  });
+
   it.each([false, true])('fences the one repair push and only observes a lost reply after restart (released=%s)', async released => {
     const f = fixture();
     try {
