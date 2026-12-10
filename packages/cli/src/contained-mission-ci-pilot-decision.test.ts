@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { join } from 'node:path';
-import { DecisionProbes, DecisionQueries } from '@osstack/core';
+import { DecisionProbes, DecisionQueries, HostProcessStore } from '@osstack/core';
 import { afterEach, expect, it, vi } from 'vitest';
 import { buildAttentionWebhookNotice } from './attention-webhook-delivery.js';
 import { createRig, oid } from './contained-mission-bridge-shadow.testkit.js';
@@ -9,6 +9,7 @@ import { pilotDecisionReason, ProductionCiPilot } from './contained-mission-ci-p
 import { handleContainedMissionCommand } from './contained-mission-command.js';
 import { ContainedMissionService } from './contained-mission-rpc.js';
 import type { ContainedMissionHost } from './contained-mission-host.js';
+import { remoteTargetOf } from './contained-mission-remote-writes.js';
 import { EngineeringAccess } from './engineering-access.js';
 import { answerDecision } from './decisions/answer.js';
 import { listDecisions } from './decisions/list.js';
@@ -41,8 +42,25 @@ function setup(live = true, draining = false) {
     rig.missions.record(id, 'ci_pilot_root_bound', {}, now);
     return id;
   };
+  const boundRoot = (name = 'pre-pr') => {
+    const branch = `osstack/mission/${name}`;
+    const mission = rig.missions.authorize(rig.principal, {
+      scope_id: rig.scope.scope_id, spec: { goal: name, branch },
+      claim: { repo_identity: name, branch, worktree_identity: join(rig.root, name) },
+    }, now - 20);
+    rig.missions.record(mission.mission_id, 'ci_pilot_root_bound', {}, now - 20);
+    return mission;
+  };
+  const endRoot = (mission: ReturnType<typeof boundRoot>, state: 'abandoned' | 'failed', at: number) => {
+    const halted = rig.missions.transition(mission.mission_id, {
+      if_revision: mission.revision, to: 'awaiting_decision',
+      event: { kind: 'halted', payload: { reason: 'workspace_failed:HARDENED_GIT_OUTPUT_LIMIT' } },
+    }, at - 1);
+    return rig.missions.transition(mission.mission_id, { if_revision: halted.revision, to: state,
+      event: { kind: state === 'abandoned' ? 'decision_abandon' : 'failed', payload: {} } }, at);
+  };
   const row = (at = now) => pilot.decisionRow(rig.missions, at);
-  return { ...rig, pilot, profile, releasePath, write, rootMission: root, row };
+  return { ...rig, pilot, profile, releasePath, write, rootMission: root, boundRoot, endRoot, row };
 }
 
 it('derives the release reason, priority and revision from private files without writes or network', () => {
@@ -102,6 +120,61 @@ it('counts bound roots, detects the 24-hour boundary and uses the latest close t
     expect(f.row(now + 48 * hour)).toBeNull();
     for (let n = 2; n <= 5; n++) f.missions.record(f.rootMission(n), 'ci_pr_merged_observed', {}, now + n);
     expect(f.row(now + 48 * hour)).toMatchObject({ reason: 'slots_exhausted', waiting_since: now + 10 });
+  } finally { f.close(); }
+});
+
+it.each(['abandoned', 'failed'] as const)('closes a root that %s before a remote write at its terminal time', state => {
+  const f = setup();
+  try {
+    f.write();
+    const endedAt = now + 10;
+    f.endRoot(f.boundRoot(), state, endedAt);
+    expect(f.pilot.status(f.missions, endedAt)).toMatchObject({ roots_bound: 1, roots_open: 0 });
+    expect(f.row(now + 48 * hour)).toBeNull();
+    for (let n = 1; n <= 4; n++) f.missions.record(f.rootMission(n), 'ci_pr_merged_observed', {}, now + n);
+    expect(f.row(now + 48 * hour)).toMatchObject({ reason: 'slots_exhausted', waiting_since: endedAt });
+  } finally { f.close(); }
+});
+
+it.each(['git_push', 'gh_pr_create'] as const)('keeps only the root that launched %s open until a CI close event', kind => {
+  const f = setup();
+  try {
+    f.write();
+    const mission = f.boundRoot('remote-write');
+    const hp = new HostProcessStore(f.attention, f.owner, { clock: () => now - 5 });
+    const opId = `hp_${'1'.repeat(32)}`;
+    hp.launching({ op_id: opId, mission_id: mission.mission_id, kind,
+      remote_target: remoteTargetOf('o/r', 'osstack/mission/remote-write'), local_target: '/isolated/fixture',
+      argv_digest: 'a'.repeat(64), boot_id: 'fixture', marker: { path: '/isolated/marker', dev: '1', ino: '1' } });
+    hp.registered(opId, { pid: 4242, pgid: 4242, leader_start: null });
+    hp.release(opId, () => {});
+    hp.stopped(opId, { proof: 'group_empty+marker_unheld', detail: {}, exit_code: 0 });
+    f.endRoot(mission, 'abandoned', now);
+    f.endRoot(f.boundRoot(), 'abandoned', now);
+    expect(f.pilot.status(f.missions, now)).toMatchObject({ roots_bound: 2, roots_open: 1 });
+    expect(f.row(now + 48 * hour)?.reason).toBe('release_expiring');
+    f.missions.record(mission.mission_id, 'ci_closed_unmerged', {}, now + 1);
+    expect(f.pilot.status(f.missions, now + 1)).toMatchObject({ roots_open: 0 });
+    expect(f.row(now + 48 * hour)).toBeNull();
+  } finally { f.close(); }
+});
+
+it('closes an abandoned executing root when stop evidence clears its obligation', () => {
+  const f = setup();
+  try {
+    f.write();
+    const mission = f.boundRoot();
+    const ready = f.missions.transition(mission.mission_id, { if_revision: mission.revision, to: 'workspace_ready',
+      event: { kind: 'workspace_ready', payload: {} } }, now - 4);
+    const executing = f.missions.transition(mission.mission_id, { if_revision: ready.revision, to: 'executing',
+      expected_head: oid('c'), event: { kind: 'executing', payload: {} } }, now - 3);
+    const abandoned = f.endRoot(executing, 'abandoned', now);
+    expect(f.pilot.status(f.missions, now)).toMatchObject({ roots_open: 1 });
+    for (let n = 1; n <= 4; n++) f.missions.record(f.rootMission(n), 'ci_pr_merged_observed', {}, now + n);
+    const stoppedAt = now + 10;
+    f.missions.recordStopEvidence(mission.mission_id, abandoned.revision, { stop_proof: 'test' }, stoppedAt);
+    expect(f.pilot.status(f.missions, stoppedAt)).toMatchObject({ roots_bound: 5, roots_open: 0 });
+    expect(f.row(now + 48 * hour)).toMatchObject({ reason: 'slots_exhausted', waiting_since: stoppedAt });
   } finally { f.close(); }
 });
 
