@@ -62,8 +62,8 @@ The mappings above describe existing commands. Unified engineering-agent orchest
 
 | Area | Status |
 |---|---|
-| npm package | Published: [`@osstack/cli@0.24.2`](https://www.npmjs.com/package/@osstack/cli/v/0.24.2). `latest` verified on 2026-11-01 (Asia/Shanghai). Check again with `npm view @osstack/cli version` |
-| Source and binary channels | Source tag: [`@osstack/cli@0.24.2`](https://github.com/osborn-studio/osstack/tree/%40osstack%2Fcli%400.24.2); separate single binary: [`v0.8.1`](https://github.com/osborn-studio/osstack/releases/tag/v0.8.1) |
+| npm package | Published: [`@osstack/cli@0.24.3`](https://www.npmjs.com/package/@osstack/cli/v/0.24.3). `latest` verified on 2026-11-01 (Asia/Shanghai). Check again with `npm view @osstack/cli version` |
+| Source and binary channels | Source tag: [`@osstack/cli@0.24.3`](https://github.com/osborn-studio/osstack/tree/%40osstack%2Fcli%400.24.3); separate single binary: [`v0.8.1`](https://github.com/osborn-studio/osstack/releases/tag/v0.8.1) |
 | macOS single binary | Published as explicit `public-ad-hoc` archive for `darwin-arm64` |
 | Knowledge Cloud | Live on EdgeOne: `https://osstack-knowledge-cloud-1grycf4k.edgeone.cool` |
 | Probe | CLI lifecycle shipped in CLI 0.19.0; report-only is gate behavior, not a background job. The two-week real-use checkpoint remains open. |
@@ -170,7 +170,7 @@ osstack answers those questions with a local-first control plane:
 ### npm
 
 ```bash
-npm install -g @osstack/cli@0.24.2
+npm install -g @osstack/cli@0.24.3
 osstack --version
 osstack doctor --workspace .
 ```
@@ -178,10 +178,10 @@ osstack doctor --workspace .
 Expected version for this release:
 
 ```text
-osstack 0.24.2
+osstack 0.24.3
 ```
 
-If npm reports `allow-scripts` and `osstack` then fails to load `better-sqlite3`, npm skipped the native build. Reinstall with `npm install -g @osstack/cli@0.24.2 --allow-scripts=better-sqlite3,protobufjs`.
+If npm reports `allow-scripts` and `osstack` then fails to load `better-sqlite3`, npm skipped the native build. Reinstall with `npm install -g @osstack/cli@0.24.3 --allow-scripts=better-sqlite3,protobufjs`.
 
 Before the first daemon start on the default home `~/.osstack`, run `osstack serve --install` once (add `--no-load` to skip launchd). Plain `osstack serve` is refused until then. New to osstack? Read the [getting-started guide for colleagues](docs/guides/team-onboarding.en.md).
 

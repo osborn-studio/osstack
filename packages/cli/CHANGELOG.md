@@ -1,5 +1,12 @@
 # @osstack/cli
 
+## 0.24.3
+
+### Patch Changes
+
+- 2c78cb3: The production CI pilot now closes cancelled, abandoned, or failed root Missions that never launched a push or PR creation at their terminal time or when stop evidence arrives, so the open-root count and `release_expiring` clear. Roots that launched either operation still need a CI close or merge event, and every bound root still uses one of the five slots.
+- 295100d: `--help` and `-h` now print usage and exit 0 with no daemon RPC, DB open or file write for `task`, `serve`, `health`, `status`, `stats`, `killswitch`, `init`, `dashboard`/`cockpit`, `kanban`, `loop`, `daily`, `autonomy`, `stack`, `config`, `skills`, `hermes`, `supervise`, `feedback`, `adversarial`, `meta`, `evaluator`, `policy`, `steward` and `improve`. Before, `osstack task submit --help` submitted a task with the prompt "--help". Unknown flags for `task`, `init` and `kanban create` now exit 2; put `--` before prompt words that start with `--`.
+
 ## 0.24.2
 
 ### Patch Changes
