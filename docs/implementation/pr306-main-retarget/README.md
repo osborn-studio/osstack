@@ -16,7 +16,7 @@ New CI `40920378111` is the actual-main head run; five applicable jobs succeeded
 
 ## Evidence
 
-[Raw archive](evidence/raw-verification.tar.gz) and [receipt](evidence/archive-receipt.json) preserve482 original paths and175530656 original file bytes. Archive SHA256: `2d16d2acc0112d58e19d7fae35746263357febb0988932701a7f938a9cc45eff`. The two identical83MB binary diff files share tar storage using an explicitly recorded hardlink; both original names, bytes, mode and hashes were verified after resolving the link. This does not alter the original scratch files.
+The raw archive `evidence/raw-verification.tar.gz` (68,017,164 bytes) was removed from main on 2026-12-10 because it is larger than the 64 MiB per-file limit of contained Mission workspaces. It stays in git history: `git show 0c81b030:docs/implementation/pr306-main-retarget/evidence/raw-verification.tar.gz > raw-verification.tar.gz`, then check it against the SHA256 below. The archive and its [receipt](evidence/archive-receipt.json) preserve482 original paths and175530656 original file bytes. Archive SHA256: `2d16d2acc0112d58e19d7fae35746263357febb0988932701a7f938a9cc45eff`. The two identical83MB binary diff files share tar storage using an explicitly recorded hardlink; both original names, bytes, mode and hashes were verified after resolving the link. This does not alter the original scratch files.
 
 OSStack marks the two PR305 activity cards done for their merged slices and marks PR306 card_b8d97bff blocked only while waiting for user approval and merge. PS09/J06 primary and PS08/J03/J09 support remain partial; no formal gate, runtime activation, approval or merge is performed by root.
 
