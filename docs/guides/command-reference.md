@@ -24,6 +24,10 @@
 | 多仓库运营 | `osstack supervise --help`、`osstack daily --json` | repo registry、成熟度、每日简报 |
 | 知识检索 | `osstack knowledge --help` | 本地/云知识包、搜索、审阅与同步 |
 | 发布检查 | `osstack release --help` | doctor/status/plan/handoff；readiness 不能替代实际发布核验 |
+| 升级 npm 全局安装的 CLI 并重启其守护进程 | `osstack upgrade --dry-run` | `--dry-run` 打印升级计划。`--channel TAG` 选择 npm 标签，默认 `latest`。使用 `--auto` 时，如果 npm 注册表不可用，命令仍以成功状态退出。 |
+| 向守护进程提交提示词并实时查看运行事件 | `osstack task submit "提示词"` | `--kind K` 提供路由提示。`--agent A` 选择适配器。`--tag T`、`--max-iter N`、`--repo P` 设置自动研究上下文。用运行 ID 调用 `status`、`cancel` 或 `observe`。 |
+| 查看只读 Attention 快照 | `osstack attention status --db /absolute/state.db --task ID --repo /absolute/repo --default-tenant` | 可选 `--json` 和 `--cursor TOKEN`。查看快照不会启动守护进程、迁移数据库或建立后台监督。 |
+| 运行受限的单执行器 Mission | `osstack mission start --scope ID --repo PATH --base REF --goal TEXT --allow GLOB` | 添加可重复的 `--verify-arg ARG`，或使用 `--github-ci`。Mission 在 `publication_pending` 停止。`osstack mission ci-pilot-status --json` 显示 CI 试点版本和根 Mission 计数。 |
 
 ## Loop 常用参数
 
