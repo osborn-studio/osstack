@@ -24,6 +24,10 @@ This is a common-options guide. Use `osstack --help` and `osstack <command> --he
 | Supervise repositories | `osstack supervise --help`, `osstack daily --json` | Registry, maturity and daily brief |
 | Retrieve knowledge | `osstack knowledge --help` | Local/cloud packs, search, review and sync |
 | Check release readiness | `osstack release --help` | doctor/status/plan/handoff; not proof publication occurred |
+| Upgrade the npm-global CLI and restart its daemon | `osstack upgrade --dry-run` | `--dry-run` prints the plan. `--channel TAG` selects the npm tag (default `latest`). `--auto` exits successfully if the registry is unavailable. |
+| Submit a prompt to the daemon and stream run events | `osstack task submit "prompt"` | `--kind K` hints at routing. `--agent A` selects an adapter. `--tag T`, `--max-iter N` and `--repo P` set the autoresearch context. Use `status`, `cancel` or `observe` with a run ID. |
+| Inspect a read-only attention snapshot | `osstack attention status --db /absolute/state.db --task ID --repo /absolute/repo --default-tenant` | Optional `--json` and `--cursor TOKEN`. The snapshot does not start the daemon, migrate the database or establish background supervision. |
+| Run a contained single-executor Mission | `osstack mission start --scope ID --repo PATH --base REF --goal TEXT --allow GLOB` | Add repeatable `--verify-arg ARG` or use `--github-ci`. The Mission stops at `publication_pending`. `osstack mission ci-pilot-status --json` shows the CI pilot release and root counts. |
 
 ## Common Loop options
 
