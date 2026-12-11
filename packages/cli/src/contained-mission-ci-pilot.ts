@@ -63,7 +63,14 @@ export function pilotDecisionReason(facts: ReleaseFacts, roots: RootCounts, prof
 
 function readRoots(store: ContainedMissionStore, scope: string): RootCounts {
   return store.db.prepare(`SELECT count(*) AS roots_bound, count(*) - count(closed) AS roots_open, max(closed) AS latest_close
-    FROM (SELECT m.mission_id, max(c.created_at) AS closed FROM engineering_contained_missions m
+    FROM (SELECT m.mission_id, coalesce(max(c.created_at), CASE
+        WHEN m.state IN ('cancelled','abandoned','failed') AND m.stop_obligation=0
+          AND NOT EXISTS (SELECT 1 FROM engineering_host_processes hp
+            WHERE hp.mission_id=m.mission_id AND hp.kind IN ('git_push','gh_pr_create'))
+        -- engineering_contained_terminal allows only clearing stop_obligation (1 -> 0) after termination.
+        -- updated_at is the terminal transition time or the later time stop evidence settled the root.
+        THEN m.updated_at END) AS closed
+      FROM engineering_contained_missions m
       JOIN engineering_contained_events b ON b.mission_id=m.mission_id AND b.kind='ci_pilot_root_bound'
       LEFT JOIN engineering_contained_events c ON c.mission_id=m.mission_id AND c.kind IN ('ci_closed_unmerged','ci_pr_merged_observed')
       WHERE m.scope_id=? GROUP BY m.mission_id)`).get(scope) as RootCounts;
