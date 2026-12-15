@@ -432,6 +432,64 @@ describe("LoopEngine", () => {
     await expect(readFile(join(workspace, "app.ts"), "utf8")).resolves.toBe("stable\nwork\n");
   });
 
+  it.each([
+    { fault: "workspace mutation", rule: "verify.reviewer_mutation" },
+    { fault: "unconfirmed stop", rule: "verify.adapter_stop_unconfirmed" },
+  ])("escalates reviewer repair after $fault and prevents redispatch on restart", async ({ fault, rule }) => {
+    const workspace = await makeGitQueuedWorkspace("stable\n");
+    await git(workspace, ["mv", "app.txt", "app.ts"]);
+    await git(workspace, ["-c", "user.name=test", "-c", "user.email=test@example.invalid", "commit", "-qm", "Use a reviewable source extension"]);
+    const builder = new FakeLoopAdapter({ outputFile: "app.ts" });
+    const builds = vi.spyOn(builder, "invoke");
+    const base = new FakeKimiReviewAdapter();
+    let reviews = 0;
+    let repairs = 0;
+    const reviewer: AgentAdapter = {
+      id: base.id, display_name: base.display_name, cost_tier: base.cost_tier,
+      capabilities: () => base.capabilities(), isAvailable: () => base.isAvailable(),
+      async *invoke(task) {
+        reviews++;
+        yield fakeEvent(task, 0, "done", { status: "completed", last_seq: 0 }, true);
+      },
+      async *resumeReport(task) {
+        repairs++;
+        yield fakeEvent(task, 0, "usage.final", { tokens_in: 2, tokens_out: 1 });
+        if (fault === "unconfirmed stop") throw new Error("review repair stop unconfirmed");
+        await writeFile(join(workspace, "app.ts"), "review repair mutation\n");
+        yield* base.invoke(task);
+      },
+    };
+    const options = {
+      workspacePath: workspace, sources: ["task_queue" as const], maxIterations: 3,
+      agentId: builder.id, verifierAgentIds: [reviewer.id], adapters: [builder, reviewer],
+      verifyCommands: ["node -e \"process.exit(0)\""],
+      // An unconfirmed stop must block replay even when completed tasks can run again.
+      skipCompletedTasks: fault !== "unconfirmed stop",
+    };
+    const first = await new LoopEngine(options).runOnce();
+    const completed = first.state.completed_tasks[0]!;
+    expect(completed).toMatchObject({ outcome: "escalated", iterations: 1 });
+    expect(completed.verify_issues).toContainEqual(expect.objectContaining({ rule }));
+    expect(first.events.find(event => event.type === "loop.verify.done")?.payload?.["pass"]).toBe(false);
+    if (fault === "unconfirmed stop") {
+      expect(completed.implementation_unconfirmed).toBe(true);
+    } else {
+      expect(first.events.find(event => event.type === "loop.report_repair.result")?.payload)
+        .toMatchObject({ role: "reviewer", report_valid: true });
+    }
+
+    const restarted = await new LoopEngine(options).runOnce();
+    expect(restarted.executedTaskCount).toBe(0);
+    expect(restarted.state.completed_tasks).toHaveLength(1);
+    if (fault === "unconfirmed stop") {
+      expect(restarted.events.find(event => event.type === "loop.stopped")?.payload?.["reason_code"])
+        .toBe("execution_containment_pending");
+    }
+    expect(builds).toHaveBeenCalledTimes(1);
+    expect(reviews).toBe(1);
+    expect(repairs).toBe(1);
+  });
+
   it("persists redacted structured Kimi review evidence in events and completed tasks", async () => {
     const workspace = await makeGitQueuedWorkspace("stable\n");
     await git(workspace, ["mv", "app.txt", "app.ts"]);
