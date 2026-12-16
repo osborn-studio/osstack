@@ -1,0 +1,3288 @@
+{
+  "status": "spec_model_inputs_not_formal_oracle",
+  "base_sha": "fd9cac8127dbfa5660d9c45e58a42da5ed642073",
+  "host_context": {
+    "host_context_ref": "fixture:host-context",
+    "host_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "evaluator_build_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "cases": [
+    {
+      "id": "C30-P1",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/C\"},{\"from\":\"fixture/R\",\"to\":\"fixture/B\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"},{\"commit\":\"cccccccccccccccccccccccccccccccccccccccc\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/C\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "OK",
+        "snapshot_digest": "02b8c807cbe82b3530539b30a4c6c22c660118eea0c404c14c02ddea68a5c9b3",
+        "dependencies": [
+          "fixture/B",
+          "fixture/C"
+        ],
+        "metrics": {
+          "nodes": 3,
+          "edges": 2,
+          "max_depth": 1,
+          "selected_files": 6,
+          "logical_bytes": 15,
+          "read_bytes": 27,
+          "elapsed_ms": 3
+        },
+        "comparison": "same_snapshot_different_request_hash"
+      },
+      "comparison_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"},{\"from\":\"fixture/R\",\"to\":\"fixture/C\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"cccccccccccccccccccccccccccccccccccccccc\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/C\",\"subdir\":\"method\"},{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}"
+    },
+    {
+      "id": "C30-COMPAT",
+      "snapshot": {
+        "kind": "source_snapshot",
+        "schema_version": 1,
+        "pin": {
+          "kind": "source_pin",
+          "schema_version": 1,
+          "repository": "fixture/R",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "subdir": "method",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "license_refs": [
+            "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          ]
+        },
+        "files": [
+          {
+            "path": "LICENSE",
+            "mode": "100644",
+            "blob": "ffffffffffffffffffffffffffffffffffffffff"
+          },
+          {
+            "path": "method/SKILL.md",
+            "mode": "100644",
+            "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "dependencies": [
+          {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          }
+        ]
+      },
+      "comparison_snapshot": {
+        "kind": "source_snapshot",
+        "schema_version": 1,
+        "pin": {
+          "kind": "source_pin",
+          "schema_version": 1,
+          "repository": "fixture/R",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "subdir": "method",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "license_refs": [
+            "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          ]
+        },
+        "files": [
+          {
+            "path": "LICENSE",
+            "mode": "100644",
+            "blob": "ffffffffffffffffffffffffffffffffffffffff"
+          },
+          {
+            "path": "method/SKILL.md",
+            "mode": "100644",
+            "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "dependencies": [
+          {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "code": "COMPAT",
+        "digest": "02b8c807cbe82b3530539b30a4c6c22c660118eea0c404c14c02ddea68a5c9b3",
+        "comparison_digest": "ab78ab2328d3ff3713bf9e5e7dd8f4252cceebc3c9feb29fdd0ea01e85968555",
+        "relation": "different"
+      }
+    },
+    {
+      "id": "C30-P2",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"},{\"from\":\"fixture/B\",\"to\":\"fixture/C\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"},{\"commit\":\"cccccccccccccccccccccccccccccccccccccccc\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/C\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "OK",
+        "snapshot_digest": "02b8c807cbe82b3530539b30a4c6c22c660118eea0c404c14c02ddea68a5c9b3",
+        "dependencies": [
+          "fixture/B",
+          "fixture/C"
+        ],
+        "metrics": {
+          "nodes": 3,
+          "edges": 2,
+          "max_depth": 2,
+          "selected_files": 6,
+          "logical_bytes": 15,
+          "read_bytes": 27,
+          "elapsed_ms": 3
+        }
+      }
+    },
+    {
+      "id": "C30-P3",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"},{\"from\":\"fixture/R\",\"to\":\"fixture/C\"},{\"from\":\"fixture/B\",\"to\":\"fixture/D\"},{\"from\":\"fixture/C\",\"to\":\"fixture/D\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"},{\"commit\":\"cccccccccccccccccccccccccccccccccccccccc\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/C\",\"subdir\":\"method\"},{\"commit\":\"dddddddddddddddddddddddddddddddddddddddd\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/D\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "OK",
+        "snapshot_digest": "c0b81b1ba38c0b60684fa029af1025e3abdf56476d034d48e35b9fe975dc9492",
+        "dependencies": [
+          "fixture/B",
+          "fixture/C",
+          "fixture/D"
+        ],
+        "metrics": {
+          "nodes": 4,
+          "edges": 4,
+          "max_depth": 2,
+          "selected_files": 8,
+          "logical_bytes": 25,
+          "read_bytes": 36,
+          "elapsed_ms": 4
+        }
+      }
+    },
+    {
+      "id": "C30-N1",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"},{\"from\":\"fixture/R\",\"to\":\"fixture/B\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "DUPLICATE_EDGE"
+      }
+    },
+    {
+      "id": "C30-N2",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"},{\"commit\":\"cccccccccccccccccccccccccccccccccccccccc\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "IDENTITY_CONFLICT"
+      }
+    },
+    {
+      "id": "C30-N3",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"},{\"from\":\"fixture/B\",\"to\":\"fixture/R\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "CYCLE"
+      }
+    },
+    {
+      "id": "C30-N4",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/D\"},{\"from\":\"fixture/R\",\"to\":\"fixture/B\"},{\"from\":\"fixture/B\",\"to\":\"fixture/C\"},{\"from\":\"fixture/C\",\"to\":\"fixture/D\"}],\"limits\":{\"max_depth\":2,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"},{\"commit\":\"cccccccccccccccccccccccccccccccccccccccc\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/C\",\"subdir\":\"method\"},{\"commit\":\"dddddddddddddddddddddddddddddddddddddddd\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/D\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "RESOURCE_LIMIT"
+      }
+    },
+    {
+      "id": "C30-N5",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"},{\"from\":\"fixture/X\",\"to\":\"fixture/Y\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"},{\"commit\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/X\",\"subdir\":\"method\"},{\"commit\":\"ffffffffffffffffffffffffffffffffffffffff\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/Y\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "UNREACHABLE_NODE"
+      }
+    },
+    {
+      "id": "C30-PROOF",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"},{\"from\":\"fixture/R\",\"to\":\"fixture/C\"},{\"from\":\"fixture/B\",\"to\":\"fixture/D\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"},{\"commit\":\"cccccccccccccccccccccccccccccccccccccccc\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/C\",\"subdir\":\"method\"},{\"commit\":\"dddddddddddddddddddddddddddddddddddddddd\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/D\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "OK",
+        "snapshot_digest": "c0b81b1ba38c0b60684fa029af1025e3abdf56476d034d48e35b9fe975dc9492",
+        "dependencies": [
+          "fixture/B",
+          "fixture/C",
+          "fixture/D"
+        ],
+        "metrics": {
+          "nodes": 4,
+          "edges": 3,
+          "max_depth": 2,
+          "selected_files": 8,
+          "logical_bytes": 20,
+          "read_bytes": 36,
+          "elapsed_ms": 4
+        },
+        "comparison": "same_snapshot_different_graph_binding"
+      },
+      "comparison_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"},{\"from\":\"fixture/R\",\"to\":\"fixture/C\"},{\"from\":\"fixture/C\",\"to\":\"fixture/D\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"},{\"commit\":\"cccccccccccccccccccccccccccccccccccccccc\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/C\",\"subdir\":\"method\"},{\"commit\":\"dddddddddddddddddddddddddddddddddddddddd\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/D\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}"
+    },
+    {
+      "id": "C30-N6",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"},{\"from\":\"fixture/R\",\"to\":\"fixture/C\"},{\"from\":\"fixture/B\",\"to\":\"fixture/D\"},{\"from\":\"fixture/C\",\"to\":\"fixture/D\"}],\"limits\":{\"max_depth\":8,\"max_edges\":3,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"},{\"commit\":\"cccccccccccccccccccccccccccccccccccccccc\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/C\",\"subdir\":\"method\"},{\"commit\":\"dddddddddddddddddddddddddddddddddddddddd\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/D\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "RESOURCE_LIMIT"
+      }
+    },
+    {
+      "id": "C30-P4",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "OK",
+        "snapshot_digest": "229378e01ec7735a940c9c543d16f412f07dfdda311f0c2a2accbd4ae1ab8c5c",
+        "dependencies": [
+          "fixture/B"
+        ],
+        "metrics": {
+          "nodes": 2,
+          "edges": 1,
+          "max_depth": 1,
+          "selected_files": 4,
+          "logical_bytes": 10,
+          "read_bytes": 18,
+          "elapsed_ms": 2
+        },
+        "unused_observation": "fixture/U"
+      }
+    },
+    {
+      "id": "C30-N7",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "error": "OBJECT_UNAVAILABLE"
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "OBJECT_UNAVAILABLE"
+      }
+    },
+    {
+      "id": "C30-LIMIT",
+      "request_raw": "{\"edges\":[{\"from\":\"fixture/R\",\"to\":\"fixture/B\"}],\"limits\":{\"max_depth\":8,\"max_edges\":16,\"max_logical_bytes\":1000,\"max_nodes\":8,\"max_read_bytes\":1000,\"max_total_files\":64,\"max_wall_ms\":1000},\"nodes\":[{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/R\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"method\"},{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"license_paths\":[\"LICENSE\"],\"repository\":\"fixture/B\",\"subdir\":\"other\"}],\"root\":\"fixture/R\",\"schema_version\":1}",
+      "observations": {
+        "fixture/R": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/R",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subdir": "method",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inspection_ref": "fixture:inspection:R",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/B": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/B",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "subdir": "method",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inspection_ref": "fixture:inspection:B",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/C": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/C",
+            "commit": "cccccccccccccccccccccccccccccccccccccccc",
+            "subdir": "method",
+            "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "cccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "inspection_ref": "fixture:inspection:C",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/D": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/D",
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "subdir": "method",
+            "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "dddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "inspection_ref": "fixture:inspection:D",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/X": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/X",
+            "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "subdir": "method",
+            "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "inspection_ref": "fixture:inspection:X",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/Y": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/Y",
+            "commit": "ffffffffffffffffffffffffffffffffffffffff",
+            "subdir": "method",
+            "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "inspection_ref": "fixture:inspection:Y",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        },
+        "fixture/U": {
+          "pin": {
+            "kind": "source_pin",
+            "schema_version": 1,
+            "repository": "fixture/U",
+            "commit": "1111111111111111111111111111111111111111",
+            "subdir": "method",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "license_refs": [
+              "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ]
+          },
+          "files": [
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "blob": "ffffffffffffffffffffffffffffffffffffffff",
+              "bytes": 2
+            },
+            {
+              "path": "method/SKILL.md",
+              "mode": "100644",
+              "blob": "1111111111111111111111111111111111111111",
+              "bytes": 3
+            }
+          ],
+          "inspection_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "inspection_ref": "fixture:inspection:U",
+          "repository_identity": "caller_asserted",
+          "expected_digest_checked": false,
+          "read_bytes": 9,
+          "elapsed_ms": 1
+        }
+      },
+      "expected": {
+        "code": "IDENTITY_CONFLICT"
+      }
+    }
+  ]
+}
